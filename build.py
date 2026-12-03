@@ -23,7 +23,7 @@ if("serviceWorker" in navigator)addEventListener("load",function(){navigator.ser
 </head><body>
 '''
 open('index.html','w',encoding='utf-8').write(head+src+'\n</body></html>\n')
-man={"name":"Schichtplaner","short_name":"Schichtplaner","description":"Persönlicher Schichtkalender für Schichtarbeit. Idee: Hans-Jürgen Schlichting.",
+man={"name":"Schichtplaner","short_name":"Schichtplaner","description":"Persönlicher Schichtkalender für Schichtarbeit. Idee: Hans-Jürgen S.",
  "lang":"de","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f3f2ef","theme_color":"#1d1f24",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},
           {"src":"icons/icon-maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

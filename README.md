@@ -2,8 +2,8 @@
 
 Schichtkalender für das 17,5-Schichtmodell in Bayern – als App für das Handy.
 
-**Idee und Konzept:** Hans-Jürgen Schlichting
-**Umsetzung:** Claude (KI-Assistent von Anthropic) nach der Idee und den Vorgaben von Hans-Jürgen Schlichting
+**Idee und Konzept:** Hans-Jürgen S.
+**Umsetzung:** Claude (KI-Assistent von Anthropic) nach der Idee und den Vorgaben von Hans-Jürgen S.
 
 ## App öffnen
 👉 https://onkelstuka-droid.github.io/Schichtplan-/

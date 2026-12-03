@@ -18,17 +18,17 @@ LOCALE = {"de": "de-DE", "en": "en-GB", "tr": "tr-TR", "ro": "ro-RO", "ru": "ru-
 # Beispieltexte je Sprache (Nutzerdaten werden in der App nicht übersetzt)
 TXT = {
  "de": dict(n1="Urlaub genehmigt von Herrn Maier", n2="Zahnarzt 10 Uhr", n3="Elternabend 19 Uhr", ot="Inventur", rt="Hausordnung", ra="HO",
-            c1="Monika Schlichting", c2="Thomas Huber", c2i="Schichtgruppe B", opa="Opa Karl", me="Hans-Jürgen", model="Mein Schichtmodell 1", wife="Frau"),
+            c1="Monika S.", c2="Thomas Huber", c2i="Schichtgruppe B", opa="Opa Karl", me="Hans-Jürgen", model="Mein Schichtmodell 1", wife="Frau"),
  "en": dict(n1="Leave approved by Mr Maier", n2="Dentist 10 am", n3="Parents' evening 7 pm", ot="Stocktaking", rt="Cleaning duty", ra="CD",
-            c1="Monika Schlichting", c2="Thomas Huber", c2i="Shift group B", opa="Grandpa Karl", me="Hans-Jürgen", model="My shift model 1", wife="Wife"),
+            c1="Monika S.", c2="Thomas Huber", c2i="Shift group B", opa="Grandpa Karl", me="Hans-Jürgen", model="My shift model 1", wife="Wife"),
  "tr": dict(n1="İzni Bay Maier onayladı", n2="Diş hekimi saat 10", n3="Veli toplantısı saat 19", ot="Envanter", rt="Bina temizliği", ra="BT",
-            c1="Monika Schlichting", c2="Thomas Huber", c2i="Vardiya grubu B", opa="Dede Karl", me="Hans-Jürgen", model="Vardiya modelim 1", wife="Eşim"),
+            c1="Monika S.", c2="Thomas Huber", c2i="Vardiya grubu B", opa="Dede Karl", me="Hans-Jürgen", model="Vardiya modelim 1", wife="Eşim"),
  "ro": dict(n1="Concediu aprobat de dl Maier", n2="Dentist la ora 10", n3="Ședința cu părinții la 19", ot="Inventar", rt="Curățenie scară", ra="CS",
-            c1="Monika Schlichting", c2="Thomas Huber", c2i="Grupa de tură B", opa="Bunicul Karl", me="Hans-Jürgen", model="Modelul meu 1", wife="Soția"),
+            c1="Monika S.", c2="Thomas Huber", c2i="Grupa de tură B", opa="Bunicul Karl", me="Hans-Jürgen", model="Modelul meu 1", wife="Soția"),
  "ru": dict(n1="Отпуск одобрил г-н Майер", n2="Стоматолог в 10:00", n3="Родительское собрание в 19:00", ot="Инвентаризация", rt="Уборка подъезда", ra="УП",
-            c1="Monika Schlichting", c2="Thomas Huber", c2i="Смена B", opa="Дедушка Карл", me="Hans-Jürgen", model="Моя модель смен 1", wife="Жена"),
+            c1="Monika S.", c2="Thomas Huber", c2i="Смена B", opa="Дедушка Карл", me="Hans-Jürgen", model="Моя модель смен 1", wife="Жена"),
  "pl": dict(n1="Urlop zatwierdził pan Maier", n2="Dentysta o 10:00", n3="Zebranie rodziców o 19:00", ot="Inwentaryzacja", rt="Sprzątanie klatki", ra="SK",
-            c1="Monika Schlichting", c2="Thomas Huber", c2i="Grupa zmianowa B", opa="Dziadek Karl", me="Hans-Jürgen", model="Mój model zmian 1", wife="Żona"),
+            c1="Monika S.", c2="Thomas Huber", c2i="Grupa zmianowa B", opa="Dziadek Karl", me="Hans-Jürgen", model="Mój model zmian 1", wife="Żona"),
 }
 
 def dn(y, m, d):  # Tagnummer wie in der App (Monat 1–12)
@@ -65,7 +65,7 @@ def run(lang):
     t = TXT[lang]
     with sync_playwright() as p:
         loc = LOCALE[lang].replace("-", "_") + ".UTF-8"  # 24-Stunden-Uhrzeit in Zeitfeldern
-        b = p.chromium.launch(args=["--lang=" + LOCALE[lang]], env=dict(os.environ, LANG=loc, LC_ALL=loc))
+        b = p.chromium.launch(executable_path=os.environ.get("PW_CHROME") or None, args=["--lang=" + LOCALE[lang]], env=dict(os.environ, LANG=loc, LC_ALL=loc))
         def ctx():
             c = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=DPR, service_workers="block",
                               locale=LOCALE[lang], timezone_id="Europe/Berlin")

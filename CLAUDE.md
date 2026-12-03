@@ -2,7 +2,8 @@
 
 App-Link: https://onkelstuka-droid.github.io/Schichtplan-/
 Repository: github.com/onkelstuka-droid/Schichtplan- (Branch `main`, GitHub Pages aus `/ (root)`)
-Idee und Konzept: **Hans-Jürgen Schlichting** (Nutzer, spricht Deutsch, Android-Handy Pixel, kein Programmierer).
+Idee und Konzept: **Hans-Jürgen S.** (Nutzer, spricht Deutsch, Android-Handy Pixel, kein Programmierer).
+- **„Über die App“ (2.5, früher „Impressum“):** Nutzer-Entscheidung 3.12.2026 – private, kostenlose App ohne Werbung, daher nur „Über die App“ mit Name **„Hans-Jürgen S.“** (auch in allen Übersetzungen `I18N_IMPR`, Anleitung, README, Manifest). Vollen Nachnamen NICHT wieder einsetzen, keine Adresse. Beispiel-Kontakt in den Hilfe-Bildern heißt „Monika S.“ (`tools/help_bilder.py`, Bilder neu machen: `PW_CHROME=/opt/pw-browsers/chromium python3 tools/help_bilder.py de en tr ro ru pl` bei laufendem `python3 -m http.server 8765`).
 App-Name: **Schichtplaner** (früher „Schichtplan 17,5“; Wunsch des Nutzers). Sicherungs-Kennung `schichtplan-17-5` bleibt aus Kompatibilitätsgründen.
 Umsetzung: Claude. Immer auf Deutsch antworten, einfach erklären, Schritte für das Handy beschreiben.
 
@@ -40,7 +41,7 @@ Endlos-Kalender (ganze Seite scrollt, Kopf sticky), Wochentage in Kacheln, Woche
 - **Familien-Übersicht** `#famView` (`openFam`/`renderFam`): 7 Tage ab heute, ‹ › wochenweise; Erwachsene (Ich, Zusatz-Personen, Partner) mit Schicht + Uhrzeit, Kinder mit Schule/Kita-Zeit; „Bringen/Abholen: ✓ frei sind …“ = keine Schicht zu dieser Uhrzeit (Nachtschicht vom Vortag bis Schichtende zählt mit, Krank = nicht verfügbar, Grenzen inklusive). Rechnen mit fremden Kalendern über `withCal()`.
 - Partner-Link enthält jetzt die Schichtzeiten (`z`) und teilt immer den eigenen Plan, auch wenn ein anderer Reiter aktiv ist.
 - Sicherung enthält `cals`, `calData` (alle `sp_c_*`), `shT`.
-- **Versionen:** `APP_VERSION` + `CHANGES` (je Version Datum und Punkte in de/en/tr/ro/ru/pl), Seite über Menü „🆕 Was ist neu“ (`openChanges`), Version auch im Impressum. **Bei jeder neuen Version dort einen Eintrag ergänzen und `APP_VERSION` erhöhen.**
+- **Versionen:** `APP_VERSION` + `CHANGES` (je Version Datum und Punkte in de/en/tr/ro/ru/pl), Seite über Menü „🆕 Was ist neu“ (`openChanges`), Version auch unter „Über die App“. **Bei jeder neuen Version dort einen Eintrag ergänzen und `APP_VERSION` erhöhen.**
 
 ## Sprachen (Deutsch, English, Türkçe, Română, Русский, Polski)
 - Auswahl: Menü → 🌐 „Sprache · Language“ (seit 2.3 nicht mehr in den Einstellungen). Speichert `sp_lang` ("de" Standard | "en" | "tr" | "ro" | "ru" | "pl") und lädt die Seite neu. Ohne Schlüssel = Deutsch (bestehende Nutzer unverändert).
