@@ -2195,6 +2195,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sheet.dataset.sure="";
   }
 
+  // WhatsApp direkt als App öffnen (Android: intent mit Rückfall auf wa.me, iPhone: whatsapp://, sonst wa.me)
+  function openWA(t){const e=encodeURIComponent(t), web="https://wa.me/?text="+e, ua=navigator.userAgent;
+    if(/Android/i.test(ua)){location.href="intent://send?text="+e+"#Intent;scheme=whatsapp;S.browser_fallback_url="+encodeURIComponent(web)+";end";return}
+    if(/iPhone|iPad|iPod/i.test(ua)){location.href="whatsapp://send?text="+e;setTimeout(()=>{if(!document.hidden)location.href=web},1500);return}
+    window.open(web,"_blank","noopener")||(location.href=web)}
   // ---------- App weiterempfehlen (wie beim Vokabelheft) ----------
   const APP_URL="https://onkelstuka-droid.github.io/Schichtplan-/";
   const shareAppText=()=>L(
@@ -2209,14 +2214,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function shareAppSheet(back){
     let svg="";try{const q=qrcode(0,"M");q.addData(APP_URL,"Byte");q.make();svg=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(e){}
     openSheet('<h3>App weiterempfehlen</h3><p>Schick deinen Kollegen, deiner Familie oder Freunden den Link zum Schichtplaner.</p>'+
-      '<a class="btn wabtn" href="https://wa.me/?text='+encodeURIComponent(shareAppText())+'" target="_blank" rel="noopener">'+WA_ICON+'Per WhatsApp weiterleiten</a>'+
+      '<button class="btn wabtn" data-a="wa">'+WA_ICON+'Per WhatsApp weiterleiten</button>'+
       '<div class="row2"><button class="btn half" data-a="sshare">Teilen …</button><button class="btn half" data-a="scopy">Link kopieren</button></div>'+
       (svg?'<h4>QR-Code</h4><div class="pvqr">'+svg+'</div><p class="pvnote">Halte die Handy-Kamera auf den Code, dann öffnet sich die App.</p>':'')+
       '<p class="smeta nt" style="overflow-wrap:anywhere">'+APP_URL+'</p>'+
       '<button class="btn" data-a="'+(back?'sback':'close')+'">'+(back?'Zurück':'Schließen')+'</button>');
     sheet.onclick=async ev=>{const a=ev.target.closest("[data-a]")?.dataset.a;if(!a)return;
       if(a==="close")return closeSheet(); if(a==="sback")return document.getElementById("menuBtn").click();
-      if(a==="scopy")return copyAppLink();
+      if(a==="scopy")return copyAppLink(); if(a==="wa")return openWA(shareAppText());
       if(a==="sshare"){if(navigator.share){try{await navigator.share({title:"Schichtplaner",text:shareAppText()})}catch(e){}}else copyAppLink()}};
   }
   const WA_ICON='<svg class="waic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.9 4.9-10.6 10.9-10.6s10.9 4.8 10.9 10.6-4.9 10.7-10.8 10.7zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
@@ -2249,11 +2254,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<button class="mtile" data-m="news"><span>🆕</span>Was ist neu<small class="nt">Version '+APP_VERSION+'</small></button>'+
       '<button class="mtile" data-m="impressum"><span>ℹ️</span>Über die App<small>Idee, Umsetzung, Datenschutz</small></button>'+
       '</div>'+
-      '<a class="btn wabtn" href="https://wa.me/?text='+encodeURIComponent(shareAppText())+'" target="_blank" rel="noopener">'+WA_ICON+'App per WhatsApp weiterleiten</a>'+
+      '<button class="btn wabtn" data-a="wa">'+WA_ICON+'App per WhatsApp weiterleiten</button>'+
       '<button class="btn" data-a="shareapp">📲 Weitere Wege: Teilen, Link, QR-Code</button>'+
       '<button class="btn" data-a="close">Schließen</button>');
     sheet.onclick=ev=>{const m=ev.target.closest("[data-m]")?.dataset.m, a=ev.target.closest("[data-a]")?.dataset.a;
-      if(a==="shareapp")return shareAppSheet(true);
+      if(a==="shareapp")return shareAppSheet(true); if(a==="wa")return openWA(shareAppText());
       if(a==="close")return closeSheet(); if(!m)return;
       closeSheet();
       if(m==="stats")openStats();
@@ -3129,7 +3134,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(a==="paste"){const p=await readLink(document.getElementById("pvPaste").value);if(!p)return toast("Das ist kein gültiger Schichtplan-Link.");return receive(p)}
       if(!["wa","share","qr","copy"].includes(a))return;
       const n=name();if(!n)return; const link=await makeLink(n);
-      if(a==="wa"){location.href="https://wa.me/?text="+encodeURIComponent(text(n,link));return}
+      if(a==="wa"){openWA(text(n,link));return}
       if(a==="share"){try{await navigator.share({title:trS("Schichtplan von "+n),text:text(n,link)})}catch(err){}return}
       if(a==="copy"){try{await navigator.clipboard.writeText(link);toast("Link kopiert")}catch(err){prompt(trS("Link kopieren:"),link)}return}
       if(a==="qr"){let svg="";try{const q=qrcode(0,"L");q.addData(link,"Byte");q.make();svg=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(err){}
@@ -3386,8 +3391,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   famV.onclick=e=>{const b=e.target.closest("[data-fv]");if(!b)return;if(b.dataset.fv==="x")return closeOverlay(famV);famStart+=+b.dataset.fv;renderFam();famV.scrollTop=0};
 
   // ---- Versionen ----
-  const APP_VERSION="2.7";
+  const APP_VERSION="2.8";
   const CHANGES=[
+    ["2.8","7.12.2026",["WhatsApp-Knöpfe öffnen jetzt direkt die WhatsApp-App statt einer Internetseite"],
+     ["WhatsApp buttons now open the WhatsApp app directly instead of a web page"],
+     ["WhatsApp düğmeleri artık web sayfası yerine doğrudan WhatsApp uygulamasını açar"],
+     ["Butoanele WhatsApp deschid acum direct aplicația WhatsApp, nu o pagină web"],
+     ["Кнопки WhatsApp теперь сразу открывают приложение WhatsApp, а не веб-страницу"],
+     ["Przyciski WhatsApp otwierają teraz od razu aplikację WhatsApp zamiast strony internetowej"]],
     ["2.7","7.12.2026",["Menü: großer grüner Knopf „App per WhatsApp weiterleiten“, dazu Teilen, Link kopieren und QR-Code"],
      ["Menu: big green button “Share app via WhatsApp”, plus share, copy link and QR code"],
      ["Menü: büyük yeşil “Uygulamayı WhatsApp ile paylaş” düğmesi, ayrıca paylaş, bağlantıyı kopyala ve QR kod"],

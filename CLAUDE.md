@@ -39,6 +39,7 @@ Endlos-Kalender (ganze Seite scrollt, Kopf sticky), Wochentage in Kacheln, Woche
 
 ## App weiterempfehlen (Version 2.7)
 - Sicherung davor: Branch `sicherung-vor-weiterleiten`. Vorbild: Vokabelheft (Einstellungen → „App weiterempfehlen“).
+- **WhatsApp öffnen (2.8):** alle WhatsApp-Knöpfe (App weiterempfehlen, Partner) laufen über `openWA(text)`: Android `intent://send?text=…#Intent;scheme=whatsapp;S.browser_fallback_url=wa.me…;end` (öffnet direkt die App, auch WhatsApp Business; ohne WhatsApp → wa.me), iPhone `whatsapp://send` mit Rückfall wa.me, sonst wa.me in neuem Tab. Nicht wieder auf `<a href=wa.me target=_blank>` umstellen (Nutzer: öffnete nur eine Internetseite).
 - Im Menü unten großer grüner Knopf **„App per WhatsApp weiterleiten“** (`a.wabtn`, `wa.me/?text=` + `shareAppText()`, Text je Sprache mit `APP_URL` und Installations-Tipp), darunter „📲 Weitere Wege: Teilen, Link, QR-Code“ → `shareAppSheet(true)` (grüner WhatsApp-Knopf, `navigator.share`, `copyAppLink()`, QR-Code mit eingebautem qrcode-generator, „Zurück“ öffnet wieder das Menü).
 
 ## Mehrere Kalender, Kinder, Familien-Übersicht (Version 2.0)
