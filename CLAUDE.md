@@ -37,6 +37,10 @@ Endlos-Kalender (ganze Seite scrollt, Kopf sticky), Wochentage in Kacheln, Woche
 - Telefonbuch → Bearbeiten → Haken „🖨️ Auf der Jahresübersicht drucken“ (`pr:true`). Im Telefonbuch eigene Rubrik oben „🖨️ Auf der Jahresübersicht“, darunter „Weitere Nummern“.
 - `printContacts()` liefert diese Nummern; gedruckt als „Wichtige Nummern: Teamleiter Alexander 0171 … · …“ (Rolle + Name + Nummer fett) unten in der Jahresübersicht (`.yphone`) und in allen PDFs aus `savePdf` (Farbe, Schwarz-Weiß, mit Einträgen), unter der Feiertagsliste, mit Zeilenumbruch bei vielen Nummern.
 
+## App weiterempfehlen (Version 2.7)
+- Sicherung davor: Branch `sicherung-vor-weiterleiten`. Vorbild: Vokabelheft (Einstellungen → „App weiterempfehlen“).
+- Im Menü unten großer grüner Knopf **„App per WhatsApp weiterleiten“** (`a.wabtn`, `wa.me/?text=` + `shareAppText()`, Text je Sprache mit `APP_URL` und Installations-Tipp), darunter „📲 Weitere Wege: Teilen, Link, QR-Code“ → `shareAppSheet(true)` (grüner WhatsApp-Knopf, `navigator.share`, `copyAppLink()`, QR-Code mit eingebautem qrcode-generator, „Zurück“ öffnet wieder das Menü).
+
 ## Mehrere Kalender, Kinder, Familien-Übersicht (Version 2.0)
 - Sicherung davor: Branch `sicherung-vor-familie`.
 - **Reiterleiste** `#calTabs` ganz oben im Kopf (`renderTabs`): 👤 Ich (Name aus `sp_myname`), Zusatzkalender, empfangene Partner-Pläne (👀, schreibgeschützt), ⚙️ (gewählten Zusatzkalender bearbeiten), 👨‍👩‍👧 Übersicht, ＋ Kalender. Start immer auf „Ich“.

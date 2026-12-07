@@ -396,6 +396,9 @@ a.btn{text-decoration:none;justify-content:center}
 .cprb{font-style:normal;font-size:12px;font-weight:600;color:var(--fg);background:color-mix(in srgb,var(--urlaub) 18%,transparent);border-radius:6px;padding:2px 6px;justify-self:start}
 .ccard.cpr{border-color:var(--urlaub);border-width:2px}
 .yphone{font-size:12px;line-height:1.5;border-top:1px solid #d8d6d0;padding-top:6px;color:#1d1f24}
+
+.wabtn{background:#25d366;border-color:#25d366;color:#08311b;justify-content:center;gap:10px;font-weight:700;font-size:17px;padding:15px;box-shadow:0 4px 14px rgba(37,211,102,.35)}
+.wabtn .waic{width:24px;height:24px;flex:none}
 </style>
 
 <canvas id="season" aria-hidden="true"></canvas>
@@ -468,6 +471,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const L=(de,en,tr,ro,ru,pl)=>LANG==="en"?en:LANG==="tr"?tr:LANG==="ro"?ro:LANG==="ru"?(ru??en):LANG==="pl"?(pl??en):de;
   // ---------- Sprachen: Wörterbuch Deutsch → [Englisch, Türkisch, Rumänisch] ----------
   const I18N_D={
+  "App per WhatsApp weiterleiten":["Share app via WhatsApp", "Uygulamayı WhatsApp ile paylaş", "Trimite aplicația pe WhatsApp", "Поделиться приложением в WhatsApp", "Udostępnij aplikację przez WhatsApp"],"Per WhatsApp weiterleiten":["Share via WhatsApp", "WhatsApp ile paylaş", "Trimite pe WhatsApp", "Отправить в WhatsApp", "Wyślij przez WhatsApp"],"Weitere Wege: Teilen, Link, QR-Code":["More ways: share, link, QR code", "Diğer yollar: paylaş, bağlantı, QR kod", "Alte moduri: partajare, link, cod QR", "Другие способы: поделиться, ссылка, QR-код", "Inne sposoby: udostępnij, link, kod QR"],"App weiterempfehlen":["Recommend the app", "Uygulamayı öner", "Recomandă aplicația", "Рекомендовать приложение", "Poleć aplikację"],"Schick deinen Kollegen, deiner Familie oder Freunden den Link zum Schichtplaner.":["Send the Schichtplaner link to your colleagues, family or friends.", "Schichtplaner bağlantısını iş arkadaşlarına, ailene veya arkadaşlarına gönder.", "Trimite linkul Schichtplaner colegilor, familiei sau prietenilor.", "Отправь ссылку на Schichtplaner коллегам, семье или друзьям.", "Wyślij link do Schichtplanera współpracownikom, rodzinie lub znajomym."],"Teilen …":["Share …", "Paylaş …", "Partajează …", "Поделиться …", "Udostępnij …"],"Link kopiert – jetzt z. B. in WhatsApp einfügen.":["Link copied – now paste it e.g. into WhatsApp.", "Bağlantı kopyalandı – şimdi örn. WhatsApp’a yapıştır.", "Link copiat – acum lipește-l de ex. în WhatsApp.", "Ссылка скопирована – вставь её, например, в WhatsApp.", "Link skopiowany – wklej go np. w WhatsApp."],"Halte die Handy-Kamera auf den Code, dann öffnet sich die App.":["Point your phone camera at the code and the app opens.", "Telefon kamerasını koda tut, uygulama açılır.", "Îndreaptă camera telefonului spre cod și aplicația se deschide.", "Наведи камеру телефона на код – приложение откроется.", "Skieruj aparat telefonu na kod, a aplikacja się otworzy."],
   "wird auf der Jahresübersicht gedruckt":["printed on the year overview", "yıllık genel bakışta yazdırılır", "se tipărește pe prezentarea anuală", "печатается в годовом обзоре", "drukowany na przeglądzie rocznym"],"Auf der Jahresübersicht":["On the year overview", "Yıllık genel bakışta", "Pe prezentarea anuală", "В годовом обзоре", "Na przeglądzie rocznym"],"Auf der Jahresübersicht drucken":["Print on the year overview", "Yıllık genel bakışta yazdır", "Tipărește pe prezentarea anuală", "Печатать в годовом обзоре", "Drukuj na przeglądzie rocznym"],"Weitere Nummern":["Other numbers", "Diğer numaralar", "Alte numere", "Другие номера", "Pozostałe numery"],"Wichtige Nummern":["Important numbers", "Önemli numaralar", "Numere importante", "Важные номера", "Ważne numery"],"Wichtige Nummern:":["Important numbers:", "Önemli numaralar:", "Numere importante:", "Важные номера:", "Ważne numery:"],"Noch keine Nummer zum Drucken. Tippe bei einer Nummer auf „Bearbeiten“ und setze den Haken „Auf der Jahresübersicht drucken“.":["No number to print yet. Tap “Edit” on a number and tick “Print on the year overview”.", "Henüz yazdırılacak numara yok. Bir numarada “Düzenle”ye dokunun ve “Yıllık genel bakışta yazdır” işaretleyin.", "Încă niciun număr de tipărit. Atinge „Editează” la un număr și bifează „Tipărește pe prezentarea anuală”.", "Пока нет номеров для печати. Нажмите «Изменить» у номера и отметьте «Печатать в годовом обзоре».", "Brak numerów do druku. Dotknij „Edytuj” przy numerze i zaznacz „Drukuj na przeglądzie rocznym”."],"Wird unten auf der Jahresübersicht und im PDF gedruckt, z. B. „Teamleiter Alexander 0171 2345678“.":["Printed at the bottom of the year overview and in the PDF, e.g. “Team leader Alexander 0171 2345678”.", "Yıllık genel bakışın altında ve PDF’te yazdırılır, örn. “Ekip lideri Alexander 0171 2345678”.", "Se tipărește jos pe prezentarea anuală și în PDF, de ex. „Șef de echipă Alexander 0171 2345678”.", "Печатается внизу годового обзора и в PDF, например «Руководитель смены Alexander 0171 2345678».", "Drukowany na dole przeglądu rocznego i w PDF, np. „Kierownik zmiany Alexander 0171 2345678”."],
   // Schichten, Arten, Kürzel
   "Frühschicht":["Early shift", "Sabah vardiyası", "Tura de dimineață", "Ранняя смена", "Zmiana poranna"],
@@ -2191,6 +2195,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sheet.dataset.sure="";
   }
 
+  // ---------- App weiterempfehlen (wie beim Vokabelheft) ----------
+  const APP_URL="https://onkelstuka-droid.github.io/Schichtplan-/";
+  const shareAppText=()=>L(
+    "Hallo! Ich nutze den „Schichtplaner“ für meinen Schichtplan: Schichten, Urlaub, Feiertage, Überstunden und mehr. Kostenlos, ohne Anmeldung, funktioniert auch ohne Internet. Probier's aus:\n"+APP_URL+"\nTipp: In Chrome oben auf ⋮ → „App installieren“, dann ist es wie eine richtige App.",
+    "Hi! I use the “Schichtplaner” app for my shift plan: shifts, holidays, leave, overtime and more. Free, no sign-up, works offline too. Try it:\n"+APP_URL+"\nTip: in Chrome tap ⋮ → “Install app” and it works like a real app.",
+    "Merhaba! Vardiya planım için “Schichtplaner” uygulamasını kullanıyorum: vardiyalar, izin, tatiller, fazla mesai ve daha fazlası. Ücretsiz, kayıt yok, internetsiz de çalışır. Dene:\n"+APP_URL+"\nİpucu: Chrome’da ⋮ → “Uygulamayı yükle”, böylece gerçek bir uygulama gibi olur.",
+    "Salut! Folosesc aplicația „Schichtplaner” pentru planul de ture: ture, concediu, sărbători, ore suplimentare și altele. Gratuit, fără cont, merge și fără internet. Încearcă:\n"+APP_URL+"\nSfat: în Chrome apasă ⋮ → „Instalează aplicația” și e ca o aplicație adevărată.",
+    "Привет! Я веду свой график смен в приложении «Schichtplaner»: смены, отпуск, праздники, переработки и многое другое. Бесплатно, без регистрации, работает и без интернета. Попробуй:\n"+APP_URL+"\nСовет: в Chrome нажми ⋮ → «Установить приложение», и оно будет как настоящее.",
+    "Cześć! Prowadzę grafik zmian w aplikacji „Schichtplaner”: zmiany, urlop, święta, nadgodziny i więcej. Za darmo, bez rejestracji, działa też offline. Wypróbuj:\n"+APP_URL+"\nWskazówka: w Chrome dotknij ⋮ → „Zainstaluj aplikację”, a będzie jak prawdziwa aplikacja.");
+  function copyAppLink(){const done=()=>toast("Link kopiert – jetzt z. B. in WhatsApp einfügen.");
+    try{navigator.clipboard.writeText(APP_URL).then(done,()=>toast(APP_URL))}catch(e){toast(APP_URL)}}
+  function shareAppSheet(back){
+    let svg="";try{const q=qrcode(0,"M");q.addData(APP_URL,"Byte");q.make();svg=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(e){}
+    openSheet('<h3>App weiterempfehlen</h3><p>Schick deinen Kollegen, deiner Familie oder Freunden den Link zum Schichtplaner.</p>'+
+      '<a class="btn wabtn" href="https://wa.me/?text='+encodeURIComponent(shareAppText())+'" target="_blank" rel="noopener">'+WA_ICON+'Per WhatsApp weiterleiten</a>'+
+      '<div class="row2"><button class="btn half" data-a="sshare">Teilen …</button><button class="btn half" data-a="scopy">Link kopieren</button></div>'+
+      (svg?'<h4>QR-Code</h4><div class="pvqr">'+svg+'</div><p class="pvnote">Halte die Handy-Kamera auf den Code, dann öffnet sich die App.</p>':'')+
+      '<p class="smeta nt" style="overflow-wrap:anywhere">'+APP_URL+'</p>'+
+      '<button class="btn" data-a="'+(back?'sback':'close')+'">'+(back?'Zurück':'Schließen')+'</button>');
+    sheet.onclick=async ev=>{const a=ev.target.closest("[data-a]")?.dataset.a;if(!a)return;
+      if(a==="close")return closeSheet(); if(a==="sback")return document.getElementById("menuBtn").click();
+      if(a==="scopy")return copyAppLink();
+      if(a==="sshare"){if(navigator.share){try{await navigator.share({title:"Schichtplaner",text:shareAppText()})}catch(e){}}else copyAppLink()}};
+  }
+  const WA_ICON='<svg class="waic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.9 4.9-10.6 10.9-10.6s10.9 4.8 10.9 10.6-4.9 10.7-10.8 10.7zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
   function backupSheet(){ openSheet('<h3>Sicherung</h3><p>Deine Einträge, Notizen und Telefonnummern liegen nur auf diesem Handy. Speichere ab und zu eine Sicherung.</p><button class="btn primary" data-a="bak">Sicherung speichern</button><button class="btn" data-a="res">Sicherung laden</button><button class="btn" data-a="close">Schließen</button>');
     sheet.onclick=e2=>{const b=e2.target.closest("[data-a]")?.dataset.a;if(b==="bak"){closeSheet();saveBackup()}else if(b==="res")restoreSheet();else if(b==="close")closeSheet()} }
   // ---------- Menü ----------
@@ -2220,8 +2249,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<button class="mtile" data-m="news"><span>🆕</span>Was ist neu<small class="nt">Version '+APP_VERSION+'</small></button>'+
       '<button class="mtile" data-m="impressum"><span>ℹ️</span>Über die App<small>Idee, Umsetzung, Datenschutz</small></button>'+
       '</div>'+
+      '<a class="btn wabtn" href="https://wa.me/?text='+encodeURIComponent(shareAppText())+'" target="_blank" rel="noopener">'+WA_ICON+'App per WhatsApp weiterleiten</a>'+
+      '<button class="btn" data-a="shareapp">📲 Weitere Wege: Teilen, Link, QR-Code</button>'+
       '<button class="btn" data-a="close">Schließen</button>');
     sheet.onclick=ev=>{const m=ev.target.closest("[data-m]")?.dataset.m, a=ev.target.closest("[data-a]")?.dataset.a;
+      if(a==="shareapp")return shareAppSheet(true);
       if(a==="close")return closeSheet(); if(!m)return;
       closeSheet();
       if(m==="stats")openStats();
@@ -3354,8 +3386,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   famV.onclick=e=>{const b=e.target.closest("[data-fv]");if(!b)return;if(b.dataset.fv==="x")return closeOverlay(famV);famStart+=+b.dataset.fv;renderFam();famV.scrollTop=0};
 
   // ---- Versionen ----
-  const APP_VERSION="2.6";
+  const APP_VERSION="2.7";
   const CHANGES=[
+    ["2.7","7.12.2026",["Menü: großer grüner Knopf „App per WhatsApp weiterleiten“, dazu Teilen, Link kopieren und QR-Code"],
+     ["Menu: big green button “Share app via WhatsApp”, plus share, copy link and QR code"],
+     ["Menü: büyük yeşil “Uygulamayı WhatsApp ile paylaş” düğmesi, ayrıca paylaş, bağlantıyı kopyala ve QR kod"],
+     ["Meniu: buton verde mare „Trimite aplicația pe WhatsApp”, plus partajare, copiere link și cod QR"],
+     ["Меню: большая зелёная кнопка «Поделиться приложением в WhatsApp», а также «Поделиться», ссылка и QR-код"],
+     ["Menu: duży zielony przycisk „Udostępnij aplikację przez WhatsApp”, a także udostępnianie, link i kod QR"]],
     ["2.6","7.12.2026",["Telefonbuch: Nummern mit Haken „Auf der Jahresübersicht drucken“ stehen unten auf der Jahresübersicht und im PDF, z. B. „Teamleiter Alexander 0171 …“"],
      ["Phone book: numbers ticked “Print on the year overview” appear at the bottom of the year overview and in the PDF, e.g. “Team leader Alexander 0171 …”"],
      ["Telefon rehberi: “Yıllık genel bakışta yazdır” işaretli numaralar yıllık genel bakışın altında ve PDF’te görünür"],
