@@ -408,6 +408,10 @@ a.btn{text-decoration:none;justify-content:center}
 .impr h4{margin:10px 0 0}
 .impr p{margin:0;color:var(--fg)!important;line-height:1.5}
 .impapp{font-size:17px}.impapp span{font-size:13px;color:var(--muted)}
+
+.cprb{font-style:normal;font-size:12px;font-weight:600;color:var(--fg);background:color-mix(in srgb,var(--urlaub) 18%,transparent);border-radius:6px;padding:2px 6px;justify-self:start}
+.ccard.cpr{border-color:var(--urlaub);border-width:2px}
+.yphone{font-size:12px;line-height:1.5;border-top:1px solid #d8d6d0;padding-top:6px;color:#1d1f24}
 </style>
 
 <canvas id="season" aria-hidden="true"></canvas>
@@ -480,6 +484,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const L=(de,en,tr,ro,ru,pl)=>LANG==="en"?en:LANG==="tr"?tr:LANG==="ro"?ro:LANG==="ru"?(ru??en):LANG==="pl"?(pl??en):de;
   // ---------- Sprachen: Wörterbuch Deutsch → [Englisch, Türkisch, Rumänisch] ----------
   const I18N_D={
+  "wird auf der Jahresübersicht gedruckt":["printed on the year overview", "yıllık genel bakışta yazdırılır", "se tipărește pe prezentarea anuală", "печатается в годовом обзоре", "drukowany na przeglądzie rocznym"],"Auf der Jahresübersicht":["On the year overview", "Yıllık genel bakışta", "Pe prezentarea anuală", "В годовом обзоре", "Na przeglądzie rocznym"],"Auf der Jahresübersicht drucken":["Print on the year overview", "Yıllık genel bakışta yazdır", "Tipărește pe prezentarea anuală", "Печатать в годовом обзоре", "Drukuj na przeglądzie rocznym"],"Weitere Nummern":["Other numbers", "Diğer numaralar", "Alte numere", "Другие номера", "Pozostałe numery"],"Wichtige Nummern":["Important numbers", "Önemli numaralar", "Numere importante", "Важные номера", "Ważne numery"],"Wichtige Nummern:":["Important numbers:", "Önemli numaralar:", "Numere importante:", "Важные номера:", "Ważne numery:"],"Noch keine Nummer zum Drucken. Tippe bei einer Nummer auf „Bearbeiten“ und setze den Haken „Auf der Jahresübersicht drucken“.":["No number to print yet. Tap “Edit” on a number and tick “Print on the year overview”.", "Henüz yazdırılacak numara yok. Bir numarada “Düzenle”ye dokunun ve “Yıllık genel bakışta yazdır” işaretleyin.", "Încă niciun număr de tipărit. Atinge „Editează” la un număr și bifează „Tipărește pe prezentarea anuală”.", "Пока нет номеров для печати. Нажмите «Изменить» у номера и отметьте «Печатать в годовом обзоре».", "Brak numerów do druku. Dotknij „Edytuj” przy numerze i zaznacz „Drukuj na przeglądzie rocznym”."],"Wird unten auf der Jahresübersicht und im PDF gedruckt, z. B. „Teamleiter Alexander 0171 2345678“.":["Printed at the bottom of the year overview and in the PDF, e.g. “Team leader Alexander 0171 2345678”.", "Yıllık genel bakışın altında ve PDF’te yazdırılır, örn. “Ekip lideri Alexander 0171 2345678”.", "Se tipărește jos pe prezentarea anuală și în PDF, de ex. „Șef de echipă Alexander 0171 2345678”.", "Печатается внизу годового обзора и в PDF, например «Руководитель смены Alexander 0171 2345678».", "Drukowany na dole przeglądu rocznego i w PDF, np. „Kierownik zmiany Alexander 0171 2345678”."],
   // Schichten, Arten, Kürzel
   "Frühschicht":["Early shift", "Sabah vardiyası", "Tura de dimineață", "Ранняя смена", "Zmiana poranna"],
   "Spätschicht":["Late shift", "Akşam vardiyası", "Tura de după-amiază", "Вечерняя смена", "Zmiana popołudniowa"],
@@ -1739,7 +1744,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="ygrid">'+months+'</div>'+
       '<div class="a4foot"><div class="lg"><span class="yd F">F</span>Früh <span class="yd S">S</span>Spät <span class="yd N">N</span>Nacht <span class="yd X">&nbsp;</span>Frei <span class="yd X hf">&nbsp;</span>Feiertag (frei) <span class="weleg"></span>Wochenende</div>'+
       '<div class="sum">Früh '+cnt.F+' · Spät '+cnt.S+' · Nacht '+cnt.N+' · Schichten gesamt '+(cnt.F+cnt.S+cnt.N)+' · Feiertage auf Schichttagen '+ftInShift(y)+'</div>'+
-      '<ul class="yhol">'+hl+'</ul></div></div></div>';
+      '<ul class="yhol">'+hl+'</ul>'+
+      (printContacts().length?'<div class="yphone"><b>📞 Wichtige Nummern:</b> '+printContacts().map(c=>'<span class="nt">'+esc(c.who)+' '+esc(c.name)+' <b>'+esc(c.tel)+'</b></span>').join(' · ')+'</div>':'')+
+      '</div></div></div>';
     fitA4();
     yv.onclick=ev=>{const b=ev.target.closest("[data-y]");if(!b)return;if(b.dataset.y==="x"){yv.hidden=true;document.body.style.overflow="";return}if(b.dataset.y==="pdf"){savePdf(y);return}if(b.dataset.y==="pdfbw"){savePdf(y,true);return}renderYear(y+ +b.dataset.y)};
   }
@@ -1918,6 +1925,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     hl.forEach(([n,name],i)=>{const col=Math.floor(i/5),row=i%5,yy=fy+row*4;let x=12+col*62;const o=fromDn(n);
       if(!bw){const im=emojiPng(ICON[name]);if(im)doc.addImage(im,"PNG",x,yy-2.8,3.4,3.4)}x+=bw?0:4.5;doc.setFont("helvetica","bold");txt(bw?"#000000":C.FT);doc.text(o.d+"."+(o.m+1)+".",x,yy);
       doc.setFont("helvetica","normal");txt("#1d1f24");doc.text(name,x+9,yy)});
+    { const pc=printContacts(); if(pc.length){ // wichtige Telefonnummern unten drucken
+      let py=fy+5*4+3; stroke("#d8d6d0");doc.setLineWidth(.3);doc.line(12,py-3.5,198,py-3.5);
+      doc.setFont("helvetica","bold");doc.setFontSize(8);txt("#1d1f24");const lab=trS("Wichtige Nummern:");doc.text(lab,12,py);
+      let x=12+doc.getTextWidth(pdfTxt(lab))+2;
+      pc.forEach((c,i)=>{const a=c.who+" "+c.name+" ",b=c.tel+(i<pc.length-1?"   ·   ":"");doc.setFont("helvetica","normal");const wa=doc.getTextWidth(pdfTxt(a));doc.setFont("helvetica","bold");const wb=doc.getTextWidth(pdfTxt(b));
+        if(x+wa+wb+1.3>198&&x>12+30){x=12;py+=4.2}
+        doc.setFont("helvetica","normal");doc.text(a,x,py);x+=wa+1.3;doc.setFont("helvetica","bold");doc.text(b,x,py);x+=wb}) } }
     try{ await dl.save({filename:(ent?"Jahreskalender-":"Schichtplan-")+y+(PV?"-"+PV.n.replace(/[^\wäöüÄÖÜß-]+/g,"_"):"")+(bw?"-sw":"")+".pdf",data:doc.output("arraybuffer")}); toast("PDF gespeichert") }
     catch(e){ if(!e||e.code!=="declined") toast("Speichern hat nicht geklappt. Bitte später noch einmal versuchen.") }
   }
@@ -2137,15 +2151,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const cv2=document.getElementById("contactsView");
   const CWHO=["Teamleiter","Kollege","Familie","Arzt","Notfall","Sonstige"];
   const cWho=c=>c.who||"Teamleiter"; // alte Einträge waren Teamleiter
+  // Nummern mit Haken "pr" werden unten auf Jahresübersicht und PDF gedruckt: "Teamleiter Alexander 0171 …"
+  const printContacts=()=>contacts.filter(c=>c.pr).map(c=>({who:cWho(c),name:c.name,tel:c.tel}));
   function renderContacts(){
     cv2.innerHTML='<div class="yvbar"><strong class="st" style="text-align:left">Telefonbuch</strong><button type="button" class="iconbtn" data-c="x">Schließen</button></div>'+
       '<div class="sbody">'+
-      (contacts.length?'<ul class="clist">'+contacts.map((c,i)=>[c,i]).sort((x,y)=>cWho(x[0]).localeCompare(cWho(y[0]),"de")||x[0].name.localeCompare(y[0].name,"de")).map(([c,i])=>{const num=c.tel.replace(/[^\d+]/g,"");
-        return '<li class="ccard"><div class="cinfo"><em class="cwho">'+esc(cWho(c))+'</em><b>'+esc(c.name)+'</b>'+(c.info?'<span>'+esc(c.info)+'</span>':'')+
+      (contacts.length?(()=>{const srt=contacts.map((c,i)=>[c,i]).sort((x,y)=>cWho(x[0]).localeCompare(cWho(y[0]),"de")||x[0].name.localeCompare(y[0].name,"de"));
+        const card=([c,i])=>{const num=c.tel.replace(/[^\d+]/g,"");
+        return '<li class="ccard'+(c.pr?' cpr':'')+'"><div class="cinfo"><em class="cwho">'+esc(cWho(c))+'</em>'+(c.pr?'<em class="cprb">🖨️ wird auf der Jahresübersicht gedruckt</em>':'')+'<b>'+esc(c.name)+'</b>'+(c.info?'<span>'+esc(c.info)+'</span>':'')+
           '<a class="ctel" href="tel:'+esc(num)+'">'+esc(c.tel)+'</a></div>'+
           '<div class="cbtns"><a class="btn ty half" style="--tc:var(--urlaub);--ti:var(--urlaub-ink)" href="tel:'+esc(num)+'">Anrufen</a>'+
           '<button type="button" class="btn half" data-copy="'+i+'">Nummer kopieren</button>'+
-          '<button type="button" class="btn half" data-cedit="'+i+'">Bearbeiten</button></div></li>'}).join("")+'</ul>'
+          '<button type="button" class="btn half" data-cedit="'+i+'">Bearbeiten</button></div></li>'};
+        const pr=srt.filter(x=>x[0].pr), rest=srt.filter(x=>!x[0].pr);
+        return '<h3 class="sh">🖨️ Auf der Jahresübersicht</h3>'+
+          (pr.length?'<ul class="clist">'+pr.map(card).join("")+'</ul>':'<p class="smeta">Noch keine Nummer zum Drucken. Tippe bei einer Nummer auf „Bearbeiten“ und setze den Haken „Auf der Jahresübersicht drucken“.</p>')+
+          (rest.length?'<h3 class="sh">Weitere Nummern</h3><ul class="clist">'+rest.map(card).join("")+'</ul>':'')})()
         :'<p class="smeta">Noch keine Nummern eingetragen.</p>')+
       '<button type="button" class="btn primary" data-cadd="1">+ Nummer hinzufügen</button>'+
       '<p class="smeta">„Anrufen“ öffnet die Telefon-App. Klappt das in deiner Ansicht nicht, kopiere die Nummer.</p></div>';
@@ -2166,6 +2187,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<label class="f" for="cName">Name (wem gehört die Nummer?)<input type="text" id="cName" class="inp" maxlength="60" autocomplete="off" value="'+esc(c.name)+'" placeholder="z. B. Thomas Huber"></label>'+
       '<label class="f" for="cTel">Telefonnummer<input type="tel" id="cTel" class="inp" maxlength="30" inputmode="tel" value="'+esc(c.tel)+'" placeholder="z. B. 0171 2345678"></label>'+
       '<label class="f" for="cInfo">Bemerkung (optional)<input type="text" id="cInfo" class="inp" maxlength="80" value="'+esc(c.info||"")+'" placeholder="z. B. Schichtgruppe B, Halle 3"></label>'+
+      '<label class="chk" for="cPr"><input type="checkbox" id="cPr"'+(c.pr?' checked':'')+'> 🖨️ Auf der Jahresübersicht drucken</label>'+
+      '<p class="smeta">Wird unten auf der Jahresübersicht und im PDF gedruckt, z. B. „Teamleiter Alexander 0171 2345678“.</p>'+
       '<div class="err" id="cErr"></div>'+
       '<button class="btn primary" data-a="csave">Speichern</button>'+
       (i>=0?'<button class="btn danger" data-a="cdel">Nummer löschen</button>':'')+
@@ -2177,7 +2200,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         contacts.splice(i,1);saveContacts();closeSheet();renderContacts();toast("Gelöscht");return}
       const name=document.getElementById("cName").value.trim(), tel=document.getElementById("cTel").value.trim(), info=document.getElementById("cInfo").value.trim(), who=document.getElementById("cWho").value.trim()||"Sonstige";
       if(!name||!/\d{3,}/.test(tel.replace(/\s/g,""))){document.getElementById("cErr").textContent="Bitte Name und eine Telefonnummer mit Ziffern eintragen.";return}
-      if(i>=0)contacts[i]={name,tel,info,who}; else contacts.push({name,tel,info,who});
+      const pr=document.getElementById("cPr").checked, rec=pr?{name,tel,info,who,pr:true}:{name,tel,info,who};
+      if(i>=0)contacts[i]=rec; else contacts.push(rec);
       saveContacts();closeSheet();renderContacts();toast("Gespeichert");
     };
     sheet.dataset.sure="";
@@ -3346,8 +3370,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   famV.onclick=e=>{const b=e.target.closest("[data-fv]");if(!b)return;if(b.dataset.fv==="x")return closeOverlay(famV);famStart+=+b.dataset.fv;renderFam();famV.scrollTop=0};
 
   // ---- Versionen ----
-  const APP_VERSION="2.5";
+  const APP_VERSION="2.6";
   const CHANGES=[
+    ["2.6","7.12.2026",["Telefonbuch: Nummern mit Haken „Auf der Jahresübersicht drucken“ stehen unten auf der Jahresübersicht und im PDF, z. B. „Teamleiter Alexander 0171 …“"],
+     ["Phone book: numbers ticked “Print on the year overview” appear at the bottom of the year overview and in the PDF, e.g. “Team leader Alexander 0171 …”"],
+     ["Telefon rehberi: “Yıllık genel bakışta yazdır” işaretli numaralar yıllık genel bakışın altında ve PDF’te görünür"],
+     ["Agendă: numerele bifate „Tipărește pe prezentarea anuală” apar jos pe prezentarea anuală și în PDF"],
+     ["Телефонная книга: номера с отметкой «Печатать в годовом обзоре» печатаются внизу годового обзора и в PDF"],
+     ["Książka telefoniczna: numery z zaznaczeniem „Drukuj na przeglądzie rocznym” są na dole przeglądu rocznego i w PDF"]],
     ["2.5","3.12.2026",["„Impressum“ heißt jetzt „Über die App“"],
      ["“Legal notice” is now called “About the app”"],
      ["“Künye” artık “Uygulama hakkında” olarak adlandırılıyor"],
