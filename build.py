@@ -18,7 +18,7 @@ window.claude={use:function(n){return Promise.resolve(n==="downloads"?{save:func
   var ext=(r.filename.split(".").pop()||"").toLowerCase();var T={pdf:"application/pdf",csv:"text/csv;charset=utf-8",json:"application/json",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",txt:"text/plain;charset=utf-8"};
   var b=r.data instanceof Blob&&r.data.type?r.data:new Blob([r.data],{type:T[ext]||"application/octet-stream"});var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download=r.filename;
   document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},60000);ok({status:"saved"})})}}:null)}};
-if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"})});
 </script>
 </head><body>
 '''
@@ -31,12 +31,12 @@ open('manifest.webmanifest','w',encoding='utf-8').write(json.dumps(man,ensure_as
 pre=["./","index.html","manifest.webmanifest"]+["icons/"+os.path.basename(f) for f in glob.glob('icons/*.png')]+["help/"+os.path.basename(f) for f in glob.glob('help/*.jpg')]
 sw='''// Offline-Speicher: App-Dateien werden auf dem Handy zwischengespeichert. Version wechselt bei jedem Update.
 const CACHE="schichtplan-%s";const PRE=%s;
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()))});
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("schichtplan-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
   if(u.pathname.includes("/englisch/"))return; // Englisch-App hat ihren eigenen Offline-Speicher
   if(r.mode==="navigate"||u.pathname.endsWith("/index.html")){ // Seite: erst online (für Updates), sonst aus dem Speicher
-    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put("index.html",c));return res}).catch(()=>caches.match("index.html")));return}
+    e.respondWith(fetch(r.url,{cache:"no-cache"}).then(res=>{const c=res.clone();if(res.ok)caches.open(CACHE).then(x=>x.put("index.html",c));return res}).catch(()=>caches.match("index.html")));return}
   e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==="opaque"){const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c))}return res})))});
 '''%(ver,json.dumps(pre))
 open('sw.js','w',encoding='utf-8').write(sw)
