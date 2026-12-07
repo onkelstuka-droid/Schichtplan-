@@ -42,7 +42,7 @@ def seed_js(lang):
     notes = {dn(2026, 11, 9): {"t": t["n1"], "to": dn(2026, 11, 13)}, dn(2026, 11, 19): {"t": t["n2"]}}
     ot = [{"id": "o1", "d": dn(2026, 11, 17), "from": "21:00", "to": "23:30", "pause": 0, "min": 150, "note": t["ot"]}]
     contacts = [{"name": t["c1"], "tel": "0160 9876543", "info": "", "who": "Familie"},
-                {"name": t["c2"], "tel": "0171 2345678", "info": t["c2i"], "who": "Teamleiter"}]
+                {"name": t["c2"], "tel": "0171 2345678", "info": t["c2i"], "who": "Teamleiter", "pr": True}]
     bdays = [{"id": "a", "name": "Monika", "d": "11-08", "y": 1972}, {"id": "b", "name": "Thomas", "d": "11-27", "y": 1985},
              {"id": "c", "name": t["opa"], "d": "12-24", "y": 1940}, {"id": "d", "name": "Anna", "d": "01-09", "y": 2010},
              {"id": "e", "name": "Lisa", "d": "03-15", "y": None}, {"id": "f", "name": "Sabine", "d": "03-02", "y": 1968}]
@@ -168,6 +168,16 @@ def run(lang):
         def versionen(): fresh(); menu("news"); shot("versionen")
         @scene
         def teamleiter(): fresh(); menu("contacts"); shot("teamleiter")
+        @scene
+        def nummern():  # Ausschnitt um die Nummernzeile, vergrößert
+            fresh(); menu("year"); pg.evaluate("(()=>{document.querySelector('.yphone').scrollIntoView({block:'center'});const y=document.querySelector('.yphone');y.style.outline='2.5px solid #e53935';y.style.outlineOffset='3px';y.style.borderRadius='4px';const f=document.getElementById('backFab');if(f)f.style.visibility='hidden'})()")
+            pg.wait_for_timeout(300); r = pg.evaluate("(()=>{const b=document.querySelector('.yphone').getBoundingClientRect();return [b.left,b.top]})()")
+            x0 = max(0, r[0] - 6); y0 = max(0, min(H - 410, r[1] - 300))
+            shot("nummern", (x0, y0, x0 + 202, y0 + 409))
+        @scene
+        def weiterleiten(): fresh(); pg.click("#menuBtn"); pg.wait_for_timeout(300); sheet_scroll("#sheet .wabtn", "end"); shot("weiterleiten")
+        @scene
+        def weiterleiten2(): fresh(); pg.click("#menuBtn"); pg.wait_for_timeout(300); pg.click('[data-a="shareapp"]'); pg.wait_for_timeout(400); pg.evaluate("document.getElementById('sheet').scrollTop=0;document.querySelectorAll('#sheet *').forEach(e=>{if(e.scrollTop)e.scrollTop=0})"); shot("weiterleiten2")
         @scene
         def leer(): fresh(); menu("models"); sheet_scroll("#sheet .basebox"); shot("leer")
         @scene
