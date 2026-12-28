@@ -27,7 +27,8 @@ Sicherung (JSON) enthält alles; Laden über Menü → Sicherung.
 - Urlaub/TZ werden nur an Schichttagen abgezogen, nie an Feiertagen. AG/K/SU zählen Schichttage, keine Feiertage. Einträge überschreiben sich gegenseitig (eine Art pro Tag).
 - Überstunden-Saldo = Übertrag + Überstunden − Stunden aller Ausgleichstage. Jeder AG-Tag hat eigene Stunden (seit 2.4): `sp_otcfg.d` {Tagnummer: Stunden}, ohne Eintrag gilt die Vorgabe `agHours` (Standard 8). `agH(n)`/`setAgH(n,h)`/`agMin(pred)`; Eingabe beim Eintragen (ein Tag: `askLength`, Zeitraum: `openPicker`, Feld „Stunden, die pro Tag abgezogen werden“) und später über Tag antippen → „Stunden speichern“. `saveVac()` räumt Stunden gelöschter AG-Tage auf. Sicherung davor: Branch `sicherung-vor-ausgleichstunden`.
 - **„Frei“ (`FR`, seit 3.1):** macht aus einem Schichttag einen freien Tag (z. B. Schichtwechsel), kostet nichts, kein Zähler oben. `planShift(n)` = `shift(n)` mit FR als frei (Jahresübersicht, PDF). Wird im Partner-Link mitgeteilt.
-- Zähler FT = Feiertage, die auf einen Schichttag fallen.
+- **Feiertag gearbeitet (`sp_hw` {Tagnummer: F|S|N}, seit 3.2):** wird ausbezahlt, KEINE Überstunden (Nutzer, 28.12.2026). `shift(n)` liefert dann die Schicht, `hwOn(n)`, `hwDays(y)`, `hwMin(n)`; Eingabe `hwSheet(n)`. Kachel „N €“, zählt als Schicht, nicht als FT. Pro Kalender (in `CALK`), im Partner-Link (`h`), in Sicherung, CSV, Statistik, Jahresübersicht/PDF.
+- Zähler FT = Feiertage, die auf einen Schichttag fallen und frei sind.
 - Besondere Tage ohne Feiertag (nur Symbol): Faschingsbeginn 11.11., Weiberfastnacht, Rosenmontag, Faschingsdienstag, Ostersonntag, Muttertag, Nikolaus. Zeitumstellung (letzter So im März/Okt) separat über `dst()`.
 
 ## Funktionen (alle vorhanden)
