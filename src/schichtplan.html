@@ -154,7 +154,7 @@ input[type=date]{font:500 16px var(--f-body);padding:12px;border-radius:12px;bor
 .cycle i.F{background:var(--frueh)}.cycle i.S{background:var(--spaet)}.cycle i.N{background:var(--nacht)}
 
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer}
-.chk input{width:22px;height:22px;accent-color:var(--urlaub)}
+.chk input{flex:none;width:22px;height:22px;accent-color:var(--urlaub)}
 .btn[disabled]{opacity:.45;cursor:default}
 .pkbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pkbar strong{font:600 20px var(--f-display);text-transform:uppercase;letter-spacing:.03em}
@@ -388,6 +388,27 @@ a.btn{text-decoration:none;justify-content:center}
 .htxt{margin:0;line-height:1.5;max-width:62ch}
 .himg{display:block;width:min(280px,100%);height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);margin:4px auto 6px;background:var(--surface)}
 
+/* Kopfzeile mit ✕ bleibt beim Scrollen stehen */
+.shead{position:sticky;top:-10px;z-index:3;display:flex;justify-content:flex-end;align-items:center;background:var(--surface);margin:-10px 0 -8px;padding:6px 0 4px}
+.shead .grab{position:absolute;left:50%;top:10px;transform:translateX(-50%)}
+.sx{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--fg);font:600 18px/1 var(--f-body);padding:0;cursor:pointer}
+/* nichts wird seitlich breiter als das Handy, auch bei großer Schrift */
+.row2,.mgrid,.bdgrid,.langs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.sheet .btn,.sheet .mtile,.sheet label,.langb{min-width:0;overflow-wrap:anywhere}
+.sheet .inp,.sheet input{min-width:0;max-width:100%}
+.mrow{flex-wrap:wrap;justify-content:flex-end}.mseg{flex:1 1 190px;grid-template-columns:repeat(4,minmax(0,1fr))}.mt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* Knöpfe bleiben auch auf kleinen Handys und bei offener Tastatur sichtbar */
+.lact{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;background:var(--surface);padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 20px);margin-bottom:calc(-20px - env(safe-area-inset-bottom,0px))}
+.updbox{display:grid;gap:2px;border:1px solid var(--urlaub);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.sheet{min-width:0;grid-template-columns:minmax(0,1fr)}
+/* ältere Samsung-Browser kennen color-mix nicht: feste Farbe für das Wochenend-Band */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  .grid::before,.yg::before,.pk::before,.cg::before,.dow>div:nth-child(n+6),.weleg{background:rgba(255,128,0,.42)}
+  .dow>div:nth-child(n+6),.pk .h:nth-child(n+6),.yg .h:nth-child(n+6){color:inherit}
+}
+.lhits{display:grid;gap:8px}.lhits:empty{display:none}.lhits .btn{padding:10px 14px}.lsub{font-weight:500;font-size:13px;color:var(--muted)!important}
+select.inp{min-width:0;text-overflow:ellipsis}
+
 .impr{display:grid;gap:4px}
 .impr h4{margin:10px 0 0}
 .impr p{margin:0;color:var(--fg)!important;line-height:1.5}
@@ -471,6 +492,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const L=(de,en,tr,ro,ru,pl)=>LANG==="en"?en:LANG==="tr"?tr:LANG==="ro"?ro:LANG==="ru"?(ru??en):LANG==="pl"?(pl??en):de;
   // ---------- Sprachen: Wörterbuch Deutsch → [Englisch, Türkisch, Rumänisch] ----------
   const I18N_D={
+  // Standort und Feiertage je Bundesland (3.0)
+  "Wo arbeitest du?":["Where do you work?", "Nerede çalışıyorsun?", "Unde lucrezi?", "Где ты работаешь?", "Gdzie pracujesz?"],
+  "Gib Postleitzahl oder Ort deines Betriebs ein. Die App trägt dann die passenden Feiertage ein.":["Enter the postcode or town of your workplace. The app then adds the right public holidays.", "İş yerinin posta kodunu veya yerini gir. Uygulama uygun resmî tatilleri ekler.", "Introdu codul poștal sau localitatea firmei. Aplicația adaugă apoi sărbătorile legale potrivite.", "Введи почтовый индекс или город места работы. Приложение добавит нужные праздники.", "Wpisz kod pocztowy lub miejscowość zakładu pracy. Aplikacja doda właściwe święta."],
+  "Postleitzahl oder Ort":["Postcode or town", "Posta kodu veya yer", "Cod poștal sau localitate", "Почтовый индекс или город", "Kod pocztowy lub miejscowość"],
+  "Postleitzahl":["Postcode", "Posta kodu", "Cod poștal", "Почтовый индекс", "Kod pocztowy"],
+  "z. B. 80331 oder München":["e.g. 80331 or München", "ör. 80331 veya München", "de ex. 80331 sau München", "напр. 80331 или München", "np. 80331 lub München"],
+  "Bundesland":["Federal state", "Eyalet", "Land federal", "Федеральная земля", "Land"],
+  "Übernehmen":["Apply", "Uygula", "Aplică", "Применить", "Zastosuj"],
+  "Später":["Later", "Sonra", "Mai târziu", "Позже", "Później"],
+  "gilt in überwiegend katholischen Gemeinden":["applies in mainly Catholic municipalities", "çoğunluğu Katolik olan belediyelerde geçerli", "valabil în comunele majoritar catolice", "действует в преимущественно католических общинах", "obowiązuje w gminach z przewagą katolików"],
+  "gilt nur in der Stadt Augsburg":["applies only in the city of Augsburg", "yalnızca Augsburg şehrinde geçerli", "valabil doar în orașul Augsburg", "действует только в городе Аугсбург", "obowiązuje tylko w mieście Augsburg"],
+  "gilt hier nur in einzelnen katholischen Gemeinden":["applies here only in some Catholic municipalities", "burada yalnızca bazı Katolik belediyelerde geçerli", "aici valabil doar în unele comune catolice", "здесь действует только в отдельных католических общинах", "tutaj obowiązuje tylko w niektórych gminach katolickich"],
+  "Orte werden geladen …":["Loading places …", "Yerler yükleniyor …", "Se încarcă localitățile …", "Загружаются города …", "Ładowanie miejscowości …"],
+  "Die Ortsliste konnte nicht geladen werden. Wähle bitte unten dein Bundesland.":["The list of places could not be loaded. Please choose your federal state below.", "Yer listesi yüklenemedi. Lütfen aşağıdan eyaletini seç.", "Lista localităților nu a putut fi încărcată. Alege mai jos landul tău.", "Не удалось загрузить список городов. Выбери ниже свою федеральную землю.", "Nie udało się wczytać listy miejscowości. Wybierz poniżej swój land."],
+  "Nichts gefunden. Prüfe die Schreibweise oder wähle unten dein Bundesland.":["Nothing found. Check the spelling or choose your federal state below.", "Bir şey bulunamadı. Yazımı kontrol et veya aşağıdan eyaletini seç.", "Nimic găsit. Verifică scrierea sau alege mai jos landul tău.", "Ничего не найдено. Проверь написание или выбери ниже федеральную землю.", "Nic nie znaleziono. Sprawdź pisownię lub wybierz poniżej swój land."],
+  "Standort und Feiertage":["Location and public holidays", "Konum ve resmî tatiller", "Locație și sărbători legale", "Место и праздники", "Lokalizacja i święta"],
+  "ändern":["change", "değiştir", "modifică", "изменить", "zmień"],
+  "Update":["Update", "Güncelleme", "Actualizare", "Обновление", "Aktualizacja"],
+  "Die Feiertage richten sich jetzt nach deinem Standort. Deine Einträge bleiben erhalten.":["Public holidays now follow your location. Your entries are kept.", "Resmî tatiller artık konumuna göre belirlenir. Kayıtların korunur.", "Sărbătorile legale depind acum de locația ta. Înregistrările tale se păstrează.", "Праздники теперь зависят от твоего места. Твои записи сохраняются.", "Święta zależą teraz od twojej lokalizacji. Twoje wpisy pozostają."],
+  "Feiertage eingetragen":["public holidays added", "resmî tatiller eklendi", "sărbătorile legale au fost adăugate", "праздники добавлены", "święta dodane"],
+  "Letzte Nacht":["Last night", "Dün gece", "Noaptea trecută", "Прошлой ночью", "Zeszłej nocy"],
+  "Uhr wurde von 2 auf 3 vorgestellt":["clocks went forward from 2 to 3", "saat 2'den 3'e ileri alındı", "ceasul a fost dat înainte de la 2 la 3", "часы перевели вперёд с 2 на 3", "zegar przestawiono z 2 na 3"],
+  "Uhr wurde von 3 auf 2 zurückgestellt":["clocks went back from 3 to 2", "saat 3'ten 2'ye geri alındı", "ceasul a fost dat înapoi de la 3 la 2", "часы перевели назад с 3 на 2", "zegar cofnięto z 3 na 2"],
+  "Hier liegt kein Schichttag, es gibt nichts einzutragen.":["There is no shift day here, nothing to enter.", "Burada vardiya günü yok, girilecek bir şey yok.", "Aici nu este nicio zi de tură, nu e nimic de introdus.", "Здесь нет рабочих дней, записывать нечего.", "Tu nie ma dnia zmianowego, nie ma czego wpisać."],
+  "Keine Notiz gespeichert":["No note saved", "Not kaydedilmedi", "Nicio notiță salvată", "Заметка не сохранена", "Nie zapisano notatki"],
+  "Speichern nicht möglich! Der Eintrag geht beim Schließen verloren. Bitte eine Sicherung speichern.":["Saving is not possible! The entry is lost when you close the app. Please save a backup.", "Kaydedilemiyor! Uygulama kapanınca kayıt kaybolur. Lütfen bir yedek kaydet.", "Salvarea nu e posibilă! Înregistrarea se pierde la închidere. Salvează o copie de siguranță.", "Сохранить невозможно! Запись пропадёт при закрытии. Сохрани резервную копию.", "Nie można zapisać! Wpis zniknie po zamknięciu. Zapisz kopię zapasową."],
+  "Pfingstsonntag":["Whit Sunday", "Pentekost Pazarı", "Rusalii", "Троица", "Zielone Świątki"],
+  "Reformationstag":["Reformation Day", "Reform Günü", "Ziua Reformei", "День Реформации", "Święto Reformacji"],
+  "Frauentag":["Women's Day", "Kadınlar Günü", "Ziua Femeii", "Женский день", "Dzień Kobiet"],
+  "Weltkindertag":["Children's Day", "Dünya Çocuk Günü", "Ziua Copilului", "День ребёнка", "Dzień Dziecka"],
+  "Augsburger Friedensfest":["Augsburg Peace Festival", "Augsburg Barış Bayramı", "Sărbătoarea Păcii din Augsburg", "Аугсбургский праздник мира", "Augsburskie Święto Pokoju"],
+  "Tag der Befreiung":["Liberation Day", "Kurtuluş Günü", "Ziua Eliberării", "День освобождения", "Dzień Wyzwolenia"],
+  "Jahrestag 17. Juni 1953":["Anniversary of 17 June 1953", "17 Haziran 1953 yıl dönümü", "Aniversarea zilei de 17 iunie 1953", "Годовщина 17 июня 1953", "Rocznica 17 czerwca 1953"],
+  "Niedersachsen":["Lower Saxony", "Aşağı Saksonya", "Saxonia Inferioară", "Нижняя Саксония", "Dolna Saksonia"],
+  "Nordrhein-Westfalen":["North Rhine-Westphalia", "Kuzey Ren-Vestfalya", "Renania de Nord-Westfalia", "Северный Рейн-Вестфалия", "Nadrenia Północna-Westfalia"],
+  "Rheinland-Pfalz":["Rhineland-Palatinate", "Renanya-Palatina", "Renania-Palatinat", "Рейнланд-Пфальц", "Nadrenia-Palatynat"],
+  "Sachsen":["Saxony", "Saksonya", "Saxonia", "Саксония", "Saksonia"],
+  "Sachsen-Anhalt":["Saxony-Anhalt", "Saksonya-Anhalt", "Saxonia-Anhalt", "Саксония-Анхальт", "Saksonia-Anhalt"],
+  "Thüringen":["Thuringia", "Türingiya", "Turingia", "Тюрингия", "Turyngia"],
+  "Hessen":["Hesse", "Hessen", "Hessa", "Гессен", "Hesja"],
+  "Mecklenburg-Vorpommern":["Mecklenburg-Western Pomerania", "Mecklenburg-Vorpommern", "Mecklenburg-Pomerania Inferioară", "Мекленбург-Передняя Померания", "Meklemburgia-Pomorze Przednie"],
+  "Baden-Württemberg":["Baden-Württemberg", "Baden-Württemberg", "Baden-Württemberg", "Баден-Вюртемберг", "Badenia-Wirtembergia"],
+  "Brandenburg":["Brandenburg", "Brandenburg", "Brandenburg", "Бранденбург", "Brandenburgia"],
+  "Berlin":["Berlin", "Berlin", "Berlin", "Берлин", "Berlin"],
+  "Bremen":["Bremen", "Bremen", "Bremen", "Бремен", "Brema"],
+  "Hamburg":["Hamburg", "Hamburg", "Hamburg", "Гамбург", "Hamburg"],
+  "Saarland":["Saarland", "Saarland", "Saarland", "Саар", "Saara"],
+  "Schleswig-Holstein":["Schleswig-Holstein", "Schleswig-Holstein", "Schleswig-Holstein", "Шлезвиг-Гольштейн", "Szlezwik-Holsztyn"],
   "App per WhatsApp weiterleiten":["Share app via WhatsApp", "Uygulamayı WhatsApp ile paylaş", "Trimite aplicația pe WhatsApp", "Поделиться приложением в WhatsApp", "Udostępnij aplikację przez WhatsApp"],"Per WhatsApp weiterleiten":["Share via WhatsApp", "WhatsApp ile paylaş", "Trimite pe WhatsApp", "Отправить в WhatsApp", "Wyślij przez WhatsApp"],"Weitere Wege: Teilen, Link, QR-Code":["More ways: share, link, QR code", "Diğer yollar: paylaş, bağlantı, QR kod", "Alte moduri: partajare, link, cod QR", "Другие способы: поделиться, ссылка, QR-код", "Inne sposoby: udostępnij, link, kod QR"],"App weiterempfehlen":["Recommend the app", "Uygulamayı öner", "Recomandă aplicația", "Рекомендовать приложение", "Poleć aplikację"],"Schick deinen Kollegen, deiner Familie oder Freunden den Link zum Schichtplaner.":["Send the Schichtplaner link to your colleagues, family or friends.", "Schichtplaner bağlantısını iş arkadaşlarına, ailene veya arkadaşlarına gönder.", "Trimite linkul Schichtplaner colegilor, familiei sau prietenilor.", "Отправь ссылку на Schichtplaner коллегам, семье или друзьям.", "Wyślij link do Schichtplanera współpracownikom, rodzinie lub znajomym."],"Teilen …":["Share …", "Paylaş …", "Partajează …", "Поделиться …", "Udostępnij …"],"Link kopiert – jetzt z. B. in WhatsApp einfügen.":["Link copied – now paste it e.g. into WhatsApp.", "Bağlantı kopyalandı – şimdi örn. WhatsApp’a yapıştır.", "Link copiat – acum lipește-l de ex. în WhatsApp.", "Ссылка скопирована – вставь её, например, в WhatsApp.", "Link skopiowany – wklej go np. w WhatsApp."],"Halte die Handy-Kamera auf den Code, dann öffnet sich die App.":["Point your phone camera at the code and the app opens.", "Telefon kamerasını koda tut, uygulama açılır.", "Îndreaptă camera telefonului spre cod și aplicația se deschide.", "Наведи камеру телефона на код – приложение откроется.", "Skieruj aparat telefonu na kod, a aplikacja się otworzy."],
   "wird auf der Jahresübersicht gedruckt":["printed on the year overview", "yıllık genel bakışta yazdırılır", "se tipărește pe prezentarea anuală", "печатается в годовом обзоре", "drukowany na przeglądzie rocznym"],"Auf der Jahresübersicht":["On the year overview", "Yıllık genel bakışta", "Pe prezentarea anuală", "В годовом обзоре", "Na przeglądzie rocznym"],"Auf der Jahresübersicht drucken":["Print on the year overview", "Yıllık genel bakışta yazdır", "Tipărește pe prezentarea anuală", "Печатать в годовом обзоре", "Drukuj na przeglądzie rocznym"],"Weitere Nummern":["Other numbers", "Diğer numaralar", "Alte numere", "Другие номера", "Pozostałe numery"],"Wichtige Nummern":["Important numbers", "Önemli numaralar", "Numere importante", "Важные номера", "Ważne numery"],"Wichtige Nummern:":["Important numbers:", "Önemli numaralar:", "Numere importante:", "Важные номера:", "Ważne numery:"],"Noch keine Nummer zum Drucken. Tippe bei einer Nummer auf „Bearbeiten“ und setze den Haken „Auf der Jahresübersicht drucken“.":["No number to print yet. Tap “Edit” on a number and tick “Print on the year overview”.", "Henüz yazdırılacak numara yok. Bir numarada “Düzenle”ye dokunun ve “Yıllık genel bakışta yazdır” işaretleyin.", "Încă niciun număr de tipărit. Atinge „Editează” la un număr și bifează „Tipărește pe prezentarea anuală”.", "Пока нет номеров для печати. Нажмите «Изменить» у номера и отметьте «Печатать в годовом обзоре».", "Brak numerów do druku. Dotknij „Edytuj” przy numerze i zaznacz „Drukuj na przeglądzie rocznym”."],"Wird unten auf der Jahresübersicht und im PDF gedruckt, z. B. „Teamleiter Alexander 0171 2345678“.":["Printed at the bottom of the year overview and in the PDF, e.g. “Team leader Alexander 0171 2345678”.", "Yıllık genel bakışın altında ve PDF’te yazdırılır, örn. “Ekip lideri Alexander 0171 2345678”.", "Se tipărește jos pe prezentarea anuală și în PDF, de ex. „Șef de echipă Alexander 0171 2345678”.", "Печатается внизу годового обзора и в PDF, например «Руководитель смены Alexander 0171 2345678».", "Drukowany na dole przeglądu rocznego i w PDF, np. „Kierownik zmiany Alexander 0171 2345678”."],
   // Schichten, Arten, Kürzel
@@ -808,7 +877,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ["^Wird (\\d+) am (.+)$", "Turns $1 on $2", "$2 günü $1 yaşına giriyor", "Împlinește $1 ani pe $2", "Исполнится $1 — $2", "Skończy $1: $2"],
   ["^(\\d+) Kalendertage, davon$", "$1 calendar days, of which", "$1 takvim günü, bunlardan", "$1 zile calendaristice, din care", "$1 {$1:календарный день|календарных дня|календарных дней}, из них", "$1 {$1:dzień kalendarzowy|dni kalendarzowe|dni kalendarzowych}, z tego"],
   ["^(\\d+) Schichttage$", "$1 shift days", "$1 vardiya günü", "$1 zile de tură", "$1 {$1:рабочий день|рабочих дня|рабочих дней}", "$1 {$1:dzień zmianowy|dni zmianowe|dni zmianowych}"],["^1 Schichttag$", "1 shift day", "1 vardiya günü", "1 zi de tură", "1 рабочий день", "1 dzień zmianowy"],
-  ["^\\((\\d+) Feiertage? zählen? nicht\\)$", "($1 public holiday(s) not counted)", "($1 resmî tatil sayılmaz)", "($1 sărbători nu se numără)", "($1 {$1:праздник|праздника|праздников} не учитывается)", "($1 {$1:święto|święta|świąt} nie liczy się)"],
+  ["^\\((\\d+) Feiertage? zähl(?:t|en) nicht\\)$", "($1 public holiday(s) not counted)", "($1 resmî tatil sayılmaz)", "($1 sărbători nu se numără)", "($1 {$1:праздник|праздника|праздников} не учитывается)", "($1 {$1:święto|święta|świąt} nie liczy się)"],
   ["^(\\d+) (\\S+) werden abgezogen, danach (-?\\d+) von (\\d+) übrig$", "$1 $2 will be deducted, then $3 of $4 left", "$1 $2 düşülecek, sonra $4 içinden $3 kalır", "Se scad $1 $2, apoi rămân $3 din $4", "Будет списано $1 ($2), затем останется $3 из $4", "Zostanie odliczone $1 ($2), potem zostanie $3 z $4"],
   ["^(\\d+) (.+)-Tage werden gezählt, dann (\\d+) in (\\d{4})$", "$1 %2 days will be counted, then $3 in $4", "$1 %2 günü sayılacak, sonra $4 yılında $3", "Se numără $1 zile de %2, apoi $3 în $4", "Будет учтено $1 дн. (%2), затем $3 в $4 г.", "Zostanie policzone $1 dni (%2), potem $3 w $4"],
   ["^(\\d+) Tag\\(e\\) mit (.+) werden ersetzt \\(der Urlaub wird dir gutgeschrieben\\)\\.$", "$1 day(s) with %2 will be replaced (the vacation is credited back to you).", "%2 olan $1 gün değiştirilecek (izin sana geri yazılır).", "$1 zi(le) cu %2 vor fi înlocuite (concediul îți este creditat înapoi).", "$1 дн. с записью «%2» будут заменены (отпуск тебе вернётся).", "$1 dni z wpisem „%2” zostanie zastąpione (urlop zostanie ci zwrócony)."],
@@ -821,6 +890,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ["^(\\d+) Geburtstage gespeichert$", "$1 birthdays saved", "$1 doğum günü kaydedildi", "$1 zile de naștere salvate", "Сохранено дней рождения: $1", "Zapisano urodziny: $1"],
   ["^Geburtstag (.+)$", "Birthday $1", "Doğum günü $1", "Zi de naștere $1", "День рождения $1", "Urodziny $1"],
   ["^Routine „(.+)“ gespeichert$", "Routine “$1” saved", "“$1” rutini kaydedildi", "Rutina „$1” a fost salvată", "Рутина «$1» сохранена", "Rutyna „$1” zapisana"],
+  ["^(\\d+) freie Feiertage (\\d{4}), mit Heiligabend und Silvester:$", "$1 public holidays off in $2, including Christmas Eve and New Year's Eve:", "$2 yılında Noel arifesi ve yılbaşı gecesi dahil $1 boş tatil günü:", "$1 sărbători libere în $2, cu Ajunul Crăciunului și Revelionul:", "$2 год: праздников — $1, включая Сочельник и канун Нового года:", "$2: $1 wolnych świąt, z Wigilią i Sylwestrem:"],
+  ["^Gespeichert\\. Überschneidet sich mit „(.+)“, dort gilt „(.+)“\\.$", "Saved. Overlaps with “$1”, “$2” applies there.", "Kaydedildi. “$1” ile çakışıyor, orada “$2” geçerli.", "Salvat. Se suprapune cu „$1”, acolo se aplică „$2”.", "Сохранено. Пересекается с «$1», там действует «$2».", "Zapisano. Nakłada się na „$1”, tam obowiązuje „$2”."],
   ["^Gespeichert\\. Überschneidet sich mit „(.+)“, das neue gilt dort\\.$", "Saved. Overlaps with “$1”, the new one applies there.", "Kaydedildi. “$1” ile çakışıyor, orada yenisi geçerli.", "Salvat. Se suprapune cu „$1”, acolo se aplică cel nou.", "Сохранено. Пересекается с «$1», там действует новая.", "Zapisano. Nakłada się na „$1”, tam obowiązuje nowy."],
   ["^Gespeichert: (.+)$", "Saved: %1", "Kaydedildi: %1", "Salvat: %1", "Сохранено: %1", "Zapisano: %1"],["^Nummer kopiert: (.+)$", "Number copied: $1", "Numara kopyalandı: $1", "Număr copiat: $1", "Номер скопирован: $1", "Numer skopiowany: $1"],
   ["^nächster Termin (.+)$", "next date $1", "sıradaki tarih $1", "următoarea dată $1", "следующая дата $1", "następny termin $1"],
@@ -874,11 +945,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const deAcc=s=>String(s).replace(/[\u0400-\u04FF]/g,c=>{const l=c.toLowerCase(),r=RU_LAT[l]??"";return c===l?r:r.charAt(0).toUpperCase()+r.slice(1)}).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L");
   const pdfTxt=s=>LANG==="ru"||LANG==="pl"?(PDFUNI?s:deAcc(s)):LANG==="tr"||LANG==="ro"?String(s).replace(/[şș]/g,"s").replace(/[ŞȘ]/g,"S").replace(/ğ/g,"g").replace(/Ğ/g,"G").replace(/ı/g,"i").replace(/İ/g,"I").replace(/[țţ]/g,"t").replace(/[ȚŢ]/g,"T").replace(/ă/g,"a").replace(/Ă/g,"A"):s;
   const I18N_IMPR={
-    en:["About the app","<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Personal shift calendar for shift work: shifts, vacation, overtime, notes, routines and birthdays at a glance</span></p><h4>Idea and concept</h4><p><b>Hans-Jürgen S.</b></p><h4>Development</h4><p>Programmed, designed and given sound by <b>Claude</b>, the AI assistant by Anthropic, based on the idea and specifications of Hans-Jürgen S.</p><h4>Notes</h4><p>The app is a private, free tool and does not replace official documents. Shifts are calculated from the selected shift model; public holidays (Bavaria), clock changes and Easter dates are calculated automatically. All information without guarantee. The official shift plan and the rules of your employer always take precedence.</p><h4>Privacy</h4><p>All your data (shifts, entries, notes, overtime, routines, birthdays and phone numbers) is stored <b>only on your device</b>. There is no user account and no server that collects your data.</p><p>Data only leaves your device when you tap it yourself: when <b>sharing with your partner</b> (shifts, vacation, TZ, compensation days and special leave are contained in the link you send), when saving a PDF, table or backup, and with “Add to Google Calendar”. Fonts are loaded from Google Fonts, PDF creation from cdnjs.</p><h4>Pictures, sounds, music</h4><p>Animations and sounds are generated in the app itself. The Christmas songs are in the public domain. Symbols are your device's emojis. QR codes: qrcode-generator, © Kazuhiko Arase, MIT licence.</p>"],
-    tr:["Uygulama hakkında","<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Vardiyalı çalışma için kişisel vardiya takvimi: vardiyalar, izin, fazla mesai, notlar, rutinler ve doğum günleri bir bakışta</span></p><h4>Fikir ve konsept</h4><p><b>Hans-Jürgen S.</b></p><h4>Uygulama</h4><p>Hans-Jürgen S.'in fikri ve talimatlarına göre Anthropic'in yapay zekâ asistanı <b>Claude</b> tarafından programlandı, tasarlandı ve seslendirildi.</p><h4>Notlar</h4><p>Uygulama özel, ücretsiz bir yardımcı araçtır ve resmî belgelerin yerini tutmaz. Vardiyalar seçilen vardiya modeline göre hesaplanır; resmî tatiller (Bavyera), saat değişiklikleri ve Paskalya tarihleri otomatik hesaplanır. Tüm bilgiler garanti verilmeden sunulur. Her zaman işvereninin resmî vardiya planı ve kuralları geçerlidir.</p><h4>Gizlilik</h4><p>Tüm verilerin (vardiyalar, kayıtlar, notlar, fazla mesai, rutinler, doğum günleri ve telefon numaraları) <b>sadece cihazında</b> saklanır. Kullanıcı hesabı ve verilerini toplayan bir sunucu yoktur.</p><p>Veriler sadece sen kendin dokunduğunda cihazından çıkar: <b>partnerle paylaşırken</b> (vardiyalar, izin, TZ, telafi günleri ve özel izin gönderdiğin bağlantının içindedir), PDF, tablo veya yedek kaydederken ve “Google Takvim'e ekle” ile. Yazı tipleri Google Fonts'tan, PDF oluşturma cdnjs'ten yüklenir.</p><h4>Resimler, sesler, müzik</h4><p>Animasyonlar ve sesler uygulamanın kendisinde üretilir. Noel şarkıları kamu malıdır. Simgeler cihazının emojileridir. QR kodlar: qrcode-generator, © Kazuhiko Arase, MIT lisansı.</p>"],
-    ro:["Despre aplicație","<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Calendar personal pentru munca în ture: ture, concediu, ore suplimentare, notițe, rutine și zile de naștere dintr-o privire</span></p><h4>Idee și concept</h4><p><b>Hans-Jürgen S.</b></p><h4>Realizare</h4><p>Programat, conceput și sonorizat de <b>Claude</b>, asistentul AI al Anthropic, după ideea și cerințele lui Hans-Jürgen S.</p><h4>Note</h4><p>Aplicația este un instrument privat și gratuit și nu înlocuiește documentele oficiale. Turele se calculează după modelul de ture ales; sărbătorile legale (Bavaria), schimbarea orei și datele Paștelui se calculează automat. Toate informațiile sunt fără garanție. Întotdeauna are prioritate planul oficial de ture și regulile angajatorului tău.</p><h4>Confidențialitate</h4><p>Toate datele tale (ture, înregistrări, notițe, ore suplimentare, rutine, zile de naștere și numere de telefon) sunt stocate <b>doar pe dispozitivul tău</b>. Nu există cont de utilizator și niciun server care să-ți colecteze datele.</p><p>Datele părăsesc dispozitivul doar când atingi tu: la <b>partajarea cu partenerul</b> (turele, concediul, TZ, zilele compensatorii și concediul special sunt în linkul trimis), la salvarea unui PDF, tabel sau copie de siguranță și la „Adaugă în Google Calendar”. Fonturile se încarcă de la Google Fonts, crearea PDF de la cdnjs.</p><h4>Imagini, sunete, muzică</h4><p>Animațiile și sunetele sunt generate în aplicație. Colindele sunt în domeniul public. Simbolurile sunt emoji-urile dispozitivului tău. Coduri QR: qrcode-generator, © Kazuhiko Arase, licență MIT.</p>"],
-    ru:["О приложении", "<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Личный календарь для сменной работы: смены, отпуск, сверхурочные, заметки, рутины и дни рождения с первого взгляда</span></p><h4>Идея и концепция</h4><p><b>Hans-Jürgen S.</b></p><h4>Разработка</h4><p>Запрограммировано, оформлено и озвучено <b>Claude</b>, ИИ-ассистентом компании Anthropic, по идее и указаниям Hans-Jürgen S.</p><h4>Примечания</h4><p>Приложение — частный бесплатный инструмент и не заменяет официальные документы. Смены рассчитываются по выбранной модели смен; праздники (Бавария), перевод часов и даты Пасхи рассчитываются автоматически. Все данные без гарантии. Всегда действуют официальный график смен и правила твоего работодателя.</p><h4>Защита данных</h4><p>Все твои данные (смены, записи, заметки, сверхурочные, рутины, дни рождения и номера телефонов) хранятся <b>только на твоём устройстве</b>. Нет учётной записи и нет сервера, который собирает твои данные.</p><p>Данные покидают устройство только тогда, когда ты сам нажимаешь: при <b>передаче партнёру</b> (смены, отпуск, TZ, отгулы и особый отпуск содержатся в отправленной ссылке), при сохранении PDF, таблицы или резервной копии и при «Внести в Google Календарь». Шрифты загружаются с Google Fonts, создание PDF — с cdnjs.</p><h4>Картинки, звуки, музыка</h4><p>Анимации и звуки создаются в самом приложении. Рождественские песни являются общественным достоянием. Значки — эмодзи твоего устройства. QR-коды: qrcode-generator, © Kazuhiko Arase, лицензия MIT. Шрифт PDF: на основе Liberation Sans, © Google, Red Hat, SIL Open Font License 1.1.</p>"],
-    pl:["O aplikacji", "<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Osobisty kalendarz do pracy zmianowej: zmiany, urlop, nadgodziny, notatki, rutyny i urodziny na jeden rzut oka</span></p><h4>Pomysł i koncepcja</h4><p><b>Hans-Jürgen S.</b></p><h4>Wykonanie</h4><p>Zaprogramowane, zaprojektowane i udźwiękowione przez <b>Claude</b>, asystenta AI firmy Anthropic, według pomysłu i wskazówek Hans-Jürgena S.</p><h4>Uwagi</h4><p>Aplikacja jest prywatnym, bezpłatnym narzędziem i nie zastępuje oficjalnych dokumentów. Zmiany są obliczane według wybranego modelu zmian; święta (Bawaria), zmiana czasu i daty Wielkanocy są obliczane automatycznie. Wszystkie informacje bez gwarancji. Zawsze obowiązuje oficjalny grafik zmian i zasady twojego pracodawcy.</p><h4>Ochrona danych</h4><p>Wszystkie twoje dane (zmiany, wpisy, notatki, nadgodziny, rutyny, urodziny i numery telefonów) są zapisane <b>tylko na twoim urządzeniu</b>. Nie ma konta użytkownika ani serwera, który zbiera twoje dane.</p><p>Dane opuszczają urządzenie tylko wtedy, gdy sam dotkniesz: przy <b>udostępnianiu partnerowi</b> (zmiany, urlop, TZ, odbiór nadgodzin i urlop okolicznościowy są w wysłanym linku), przy zapisywaniu PDF, tabeli lub kopii zapasowej oraz przy „Dodaj do Kalendarza Google”. Czcionki są ładowane z Google Fonts, tworzenie PDF z cdnjs.</p><h4>Obrazki, dźwięki, muzyka</h4><p>Animacje i dźwięki są tworzone w samej aplikacji. Kolędy są w domenie publicznej. Symbole to emoji twojego urządzenia. Kody QR: qrcode-generator, © Kazuhiko Arase, licencja MIT. Czcionka PDF: na podstawie Liberation Sans, © Google, Red Hat, SIL Open Font License 1.1.</p>"]};
+    en:["About the app","<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Personal shift calendar for shift work: shifts, vacation, overtime, notes, routines and birthdays at a glance</span></p><h4>Idea and concept</h4><p><b>Hans-Jürgen S.</b></p><h4>Development</h4><p>Programmed, designed and given sound by <b>Claude</b>, the AI assistant by Anthropic, based on the idea and specifications of Hans-Jürgen S.</p><h4>Notes</h4><p>The app is a private, free tool and does not replace official documents. Shifts are calculated from the selected shift model; public holidays (for your location), clock changes and Easter dates are calculated automatically. All information without guarantee. The official shift plan and the rules of your employer always take precedence.</p><h4>Privacy</h4><p>All your data (shifts, entries, notes, overtime, routines, birthdays and phone numbers) is stored <b>only on your device</b>. There is no user account and no server that collects your data.</p><p>Data only leaves your device when you tap it yourself: when <b>sharing with your partner</b> (shifts, vacation, TZ, compensation days and special leave are contained in the link you send), when saving a PDF, table or backup, and with “Add to Google Calendar”. Fonts are loaded from Google Fonts, PDF creation from cdnjs.</p><h4>Pictures, sounds, music</h4><p>Animations and sounds are generated in the app itself. The Christmas songs are in the public domain. Symbols are your device's emojis. QR codes: qrcode-generator, © Kazuhiko Arase, MIT licence. GeoNames (geonames.org), CC BY 4.0.</p>"],
+    tr:["Uygulama hakkında","<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Vardiyalı çalışma için kişisel vardiya takvimi: vardiyalar, izin, fazla mesai, notlar, rutinler ve doğum günleri bir bakışta</span></p><h4>Fikir ve konsept</h4><p><b>Hans-Jürgen S.</b></p><h4>Uygulama</h4><p>Hans-Jürgen S.'in fikri ve talimatlarına göre Anthropic'in yapay zekâ asistanı <b>Claude</b> tarafından programlandı, tasarlandı ve seslendirildi.</p><h4>Notlar</h4><p>Uygulama özel, ücretsiz bir yardımcı araçtır ve resmî belgelerin yerini tutmaz. Vardiyalar seçilen vardiya modeline göre hesaplanır; resmî tatiller (bulunduğun yere göre), saat değişiklikleri ve Paskalya tarihleri otomatik hesaplanır. Tüm bilgiler garanti verilmeden sunulur. Her zaman işvereninin resmî vardiya planı ve kuralları geçerlidir.</p><h4>Gizlilik</h4><p>Tüm verilerin (vardiyalar, kayıtlar, notlar, fazla mesai, rutinler, doğum günleri ve telefon numaraları) <b>sadece cihazında</b> saklanır. Kullanıcı hesabı ve verilerini toplayan bir sunucu yoktur.</p><p>Veriler sadece sen kendin dokunduğunda cihazından çıkar: <b>partnerle paylaşırken</b> (vardiyalar, izin, TZ, telafi günleri ve özel izin gönderdiğin bağlantının içindedir), PDF, tablo veya yedek kaydederken ve “Google Takvim'e ekle” ile. Yazı tipleri Google Fonts'tan, PDF oluşturma cdnjs'ten yüklenir.</p><h4>Resimler, sesler, müzik</h4><p>Animasyonlar ve sesler uygulamanın kendisinde üretilir. Noel şarkıları kamu malıdır. Simgeler cihazının emojileridir. QR kodlar: qrcode-generator, © Kazuhiko Arase, MIT lisansı. GeoNames (geonames.org), CC BY 4.0.</p>"],
+    ro:["Despre aplicație","<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Calendar personal pentru munca în ture: ture, concediu, ore suplimentare, notițe, rutine și zile de naștere dintr-o privire</span></p><h4>Idee și concept</h4><p><b>Hans-Jürgen S.</b></p><h4>Realizare</h4><p>Programat, conceput și sonorizat de <b>Claude</b>, asistentul AI al Anthropic, după ideea și cerințele lui Hans-Jürgen S.</p><h4>Note</h4><p>Aplicația este un instrument privat și gratuit și nu înlocuiește documentele oficiale. Turele se calculează după modelul de ture ales; sărbătorile legale (după locația ta), schimbarea orei și datele Paștelui se calculează automat. Toate informațiile sunt fără garanție. Întotdeauna are prioritate planul oficial de ture și regulile angajatorului tău.</p><h4>Confidențialitate</h4><p>Toate datele tale (ture, înregistrări, notițe, ore suplimentare, rutine, zile de naștere și numere de telefon) sunt stocate <b>doar pe dispozitivul tău</b>. Nu există cont de utilizator și niciun server care să-ți colecteze datele.</p><p>Datele părăsesc dispozitivul doar când atingi tu: la <b>partajarea cu partenerul</b> (turele, concediul, TZ, zilele compensatorii și concediul special sunt în linkul trimis), la salvarea unui PDF, tabel sau copie de siguranță și la „Adaugă în Google Calendar”. Fonturile se încarcă de la Google Fonts, crearea PDF de la cdnjs.</p><h4>Imagini, sunete, muzică</h4><p>Animațiile și sunetele sunt generate în aplicație. Colindele sunt în domeniul public. Simbolurile sunt emoji-urile dispozitivului tău. Coduri QR: qrcode-generator, © Kazuhiko Arase, licență MIT. GeoNames (geonames.org), CC BY 4.0.</p>"],
+    ru:["О приложении", "<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Личный календарь для сменной работы: смены, отпуск, сверхурочные, заметки, рутины и дни рождения с первого взгляда</span></p><h4>Идея и концепция</h4><p><b>Hans-Jürgen S.</b></p><h4>Разработка</h4><p>Запрограммировано, оформлено и озвучено <b>Claude</b>, ИИ-ассистентом компании Anthropic, по идее и указаниям Hans-Jürgen S.</p><h4>Примечания</h4><p>Приложение — частный бесплатный инструмент и не заменяет официальные документы. Смены рассчитываются по выбранной модели смен; праздники (по твоему месту), перевод часов и даты Пасхи рассчитываются автоматически. Все данные без гарантии. Всегда действуют официальный график смен и правила твоего работодателя.</p><h4>Защита данных</h4><p>Все твои данные (смены, записи, заметки, сверхурочные, рутины, дни рождения и номера телефонов) хранятся <b>только на твоём устройстве</b>. Нет учётной записи и нет сервера, который собирает твои данные.</p><p>Данные покидают устройство только тогда, когда ты сам нажимаешь: при <b>передаче партнёру</b> (смены, отпуск, TZ, отгулы и особый отпуск содержатся в отправленной ссылке), при сохранении PDF, таблицы или резервной копии и при «Внести в Google Календарь». Шрифты загружаются с Google Fonts, создание PDF — с cdnjs.</p><h4>Картинки, звуки, музыка</h4><p>Анимации и звуки создаются в самом приложении. Рождественские песни являются общественным достоянием. Значки — эмодзи твоего устройства. QR-коды: qrcode-generator, © Kazuhiko Arase, лицензия MIT. Шрифт PDF: на основе Liberation Sans, © Google, Red Hat, SIL Open Font License 1.1. GeoNames (geonames.org), CC BY 4.0.</p>"],
+    pl:["O aplikacji", "<p class=\"impapp\">📅 <b>Schichtplaner</b><br><span>Osobisty kalendarz do pracy zmianowej: zmiany, urlop, nadgodziny, notatki, rutyny i urodziny na jeden rzut oka</span></p><h4>Pomysł i koncepcja</h4><p><b>Hans-Jürgen S.</b></p><h4>Wykonanie</h4><p>Zaprogramowane, zaprojektowane i udźwiękowione przez <b>Claude</b>, asystenta AI firmy Anthropic, według pomysłu i wskazówek Hans-Jürgena S.</p><h4>Uwagi</h4><p>Aplikacja jest prywatnym, bezpłatnym narzędziem i nie zastępuje oficjalnych dokumentów. Zmiany są obliczane według wybranego modelu zmian; święta (według twojej lokalizacji), zmiana czasu i daty Wielkanocy są obliczane automatycznie. Wszystkie informacje bez gwarancji. Zawsze obowiązuje oficjalny grafik zmian i zasady twojego pracodawcy.</p><h4>Ochrona danych</h4><p>Wszystkie twoje dane (zmiany, wpisy, notatki, nadgodziny, rutyny, urodziny i numery telefonów) są zapisane <b>tylko na twoim urządzeniu</b>. Nie ma konta użytkownika ani serwera, który zbiera twoje dane.</p><p>Dane opuszczają urządzenie tylko wtedy, gdy sam dotkniesz: przy <b>udostępnianiu partnerowi</b> (zmiany, urlop, TZ, odbiór nadgodzin i urlop okolicznościowy są w wysłanym linku), przy zapisywaniu PDF, tabeli lub kopii zapasowej oraz przy „Dodaj do Kalendarza Google”. Czcionki są ładowane z Google Fonts, tworzenie PDF z cdnjs.</p><h4>Obrazki, dźwięki, muzyka</h4><p>Animacje i dźwięki są tworzone w samej aplikacji. Kolędy są w domenie publicznej. Symbole to emoji twojego urządzenia. Kody QR: qrcode-generator, © Kazuhiko Arase, licencja MIT. Czcionka PDF: na podstawie Liberation Sans, © Google, Red Hat, SIL Open Font License 1.1. GeoNames (geonames.org), CC BY 4.0.</p>"]};
   const I18N_HELP={
   en:{
     kalender:["The calendar","Each day shows the weekday, date and your shift: <b>F</b> early (yellow), <b>S</b> late (orange), <b>N</b> night (blue), grey = day off. Saturday and Sunday sit on a coloured band. Swipe up and down, the calendar keeps loading endlessly. The <b>Today</b> button at the bottom right takes you back to the current day."],
@@ -893,7 +964,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     versionen:["What's new","Under ☰ → <b>🆕 What's new</b> you see the current version of the app and what changed when in which version. The version number is also shown under About the app."],
     kalendereintrag:["Into your phone calendar","After saving a note you can transfer it with <b>📅 Add to Google Calendar</b>. Google Calendar opens with the event ready, you only need to tap Save."],
     ueberstunden:["Overtime","Tap a day → <b>⏱ Add overtime</b>. Enter from, to and break, the hours are calculated automatically, even past midnight. Days with overtime have a turquoise bar at the top. You can see the balance at the top under <b>ÜS</b>. For a <b>compensation day</b> you enter how many hours are deducted on that day (default from the settings). You can change it later by tapping the day."],
-    feiertage:["Public holidays and special days","All public holidays in Bavaria as well as Christmas Eve and New Year's Eve are <b>red and off</b>, each with its own symbol. Under each month you find the holidays and special days such as St Nicholas or Mother's Day. 🕑 marks the clock change, a notice appears at the top 14 days before."],
+    standort:["Location and public holidays", "On first start the app asks where you work. Enter a <b>postcode or town</b> and tap the match: the app finds the federal state and adds the right public holidays. Below you see all public holidays of the year. In Bavaria there is a tick for Assumption Day, in Saxony and Thuringia for Corpus Christi, because it depends on the municipality there. You can change the location any time under ☰ → Settings → <b>📍 Location and public holidays</b>. It applies to all your calendars."],
+    feiertage:["Public holidays and special days","All public holidays at your location as well as Christmas Eve and New Year's Eve are <b>red and off</b>, each with its own symbol. Under each month you find the holidays and special days such as St Nicholas or Mother's Day. 🕑 marks the clock change, a notice appears at the top 14 days before."],
     menue:["The menu ☰","Via ☰ at the top right you reach all pages: statistics, my entries, notes, phone book, year overview, partner, shift plan, overview, birthdays, routines, settings, what's new, backup and this guide. On each of these pages the blue <b>‹ Calendar</b> button floats at the bottom right. It takes you straight back to the calendar from anywhere, without scrolling to the top. The menu is divided into three groups: <b>Calendar</b>, <b>Family and contacts</b> and <b>App</b>."],
     statistik:["Statistics","All counters of a year at a glance, plus your overtime per month as bars. Use ‹ › to change the year."],
     statistik2:["Year calendar and saving","Further down: the compact year calendar with your entries. Below it you can save it as a <b>📄 colour PDF</b> or in <b>🖨️ black and white</b> (entries with a dashed frame and the codes U, TZ, AG, K, SU). After that come all entries by type and the save buttons for <b>PDF</b>, <b>Excel table</b> and <b>backup</b>."],
@@ -933,7 +1005,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     versionen:["Yenilikler","☰ → <b>🆕 Yenilikler</b> altında uygulamanın güncel sürümünü ve hangi sürümde ne zaman neyin değiştiğini görürsün. Sürüm numarası „Uygulama hakkında“ bölümünde de yazar."],
     kalendereintrag:["Telefon takvimine","Bir notu kaydettikten sonra <b>📅 Google Takvim'e ekle</b> ile aktarabilirsin. Google Takvim hazır etkinlikle açılır, sadece Kaydet'e dokunman yeterlidir."],
     ueberstunden:["Fazla mesai","Bir güne dokun → <b>⏱ Fazla mesai ekle</b>. Başlangıç, bitiş ve molayı gir, saatler gece yarısını geçse bile otomatik hesaplanır. Fazla mesaili günlerin üstünde turkuaz bir çubuk vardır. Bakiyeyi üstte <b>ÜS</b> altında görürsün. <b>Telafi</b> girerken o gün kaç saat düşüleceğini yazarsın (varsayılan ayarlardan gelir). Sonradan güne dokunarak değiştirebilirsin."],
-    feiertage:["Resmî tatiller ve özel günler","Bavyera'daki tüm resmî tatiller ile Noel arifesi ve yılbaşı gecesi kendi simgeleriyle <b>kırmızı ve boş</b> gösterilir. Her ayın altında resmî tatiller ve Aziz Nikolaus veya Anneler Günü gibi özel günler yazar. 🕑 saat değişikliğini gösterir, 14 gün önce üstte bir uyarı çıkar."],
+    standort:["Konum ve resmî tatiller", "İlk açılışta uygulama nerede çalıştığını sorar. <b>Posta kodu veya yer</b> gir ve sonuca dokun: uygulama eyaleti bulur ve uygun resmî tatilleri ekler. Altta yılın tüm resmî tatillerini görürsün. Bavyera'da Meryem'in Göğe Kabulü, Saksonya ve Türingiya'da Kutsal Beden Bayramı için bir işaret kutusu vardır, çünkü bu orada belediyeye bağlıdır. Konumu istediğin zaman ☰ → Ayarlar → <b>📍 Konum ve resmî tatiller</b> altında değiştirebilirsin. Tüm takvimlerin için geçerlidir."],
+    feiertage:["Resmî tatiller ve özel günler","Bulunduğun eyaletteki tüm resmî tatiller ile Noel arifesi ve yılbaşı gecesi kendi simgeleriyle <b>kırmızı ve boş</b> gösterilir. Her ayın altında resmî tatiller ve Aziz Nikolaus veya Anneler Günü gibi özel günler yazar. 🕑 saat değişikliğini gösterir, 14 gün önce üstte bir uyarı çıkar."],
     menue:["Menü ☰","Sağ üstteki ☰ ile tüm sayfalara ulaşırsın: istatistik, kayıtlarım, notlar, telefon rehberi, yıllık görünüm, partner, vardiya planı, genel bakış, doğum günleri, rutinler, ayarlar, yenilikler, yedekleme ve bu kılavuz. Bu sayfaların her birinde sağ altta mavi <b>‹ Takvim</b> düğmesi durur. Onunla, yukarı kaydırmana gerek kalmadan her yerden hemen takvime dönersin. Menü üç gruba ayrılır: <b>Takvim</b>, <b>Aile ve kişiler</b> ve <b>Uygulama</b>."],
     statistik:["İstatistik","Bir yılın tüm sayaçları bir bakışta, ayrıca aylık fazla mesain çubuk olarak. ‹ › ile yılı değiştirirsin."],
     statistik2:["Yıllık takvim ve kaydetme","Daha aşağıda: kayıtlarınla birlikte kompakt yıllık takvim. Altında onu <b>📄 renkli PDF</b> veya <b>🖨️ siyah-beyaz</b> olarak kaydedersin (kayıtlar kesikli çerçeve ve U, TZ, AG, K, SU kısaltmalarıyla). Ardından türe göre tüm kayıtlar ve <b>PDF</b>, <b>Excel tablosu</b> ve <b>yedek</b> için kaydetme düğmeleri gelir."],
@@ -973,7 +1046,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     versionen:["Ce e nou","La ☰ → <b>🆕 Ce e nou</b> vezi versiunea actuală a aplicației și ce s-a schimbat și când, în fiecare versiune. Numărul versiunii apare și la „Despre aplicație“."],
     kalendereintrag:["În calendarul telefonului","După ce salvezi o notiță, o poți transfera cu <b>📅 Adaugă în Google Calendar</b>. Google Calendar se deschide cu evenimentul gata făcut, trebuie doar să atingi Salvează."],
     ueberstunden:["Ore suplimentare","Atinge o zi → <b>⏱ Adaugă ore suplimentare</b>. Introdu de la, până la și pauza, orele se calculează automat, chiar și peste miezul nopții. Zilele cu ore suplimentare au sus o bară turcoaz. Soldul îl vezi sus la <b>ÜS</b>. La <b>compensare</b> introduci câte ore se scad în ziua respectivă (valoarea implicită din setări). Mai târziu o schimbi atingând ziua."],
-    feiertage:["Sărbători legale și zile speciale","Toate sărbătorile legale din Bavaria, precum și Ajunul Crăciunului și Revelionul sunt <b>roșii și libere</b>, fiecare cu simbolul său. Sub fiecare lună sunt sărbătorile și zilele speciale precum Sfântul Nicolae sau Ziua Mamei. 🕑 marchează schimbarea orei, cu 14 zile înainte apare sus un aviz."],
+    standort:["Locație și sărbători legale", "La prima pornire aplicația întreabă unde lucrezi. Introdu <b>codul poștal sau localitatea</b> și atinge rezultatul: aplicația găsește landul și adaugă sărbătorile legale potrivite. Dedesubt vezi toate sărbătorile anului. În Bavaria există o bifă pentru Adormirea Maicii Domnului, în Saxonia și Turingia pentru Corpus Christi, deoarece acolo depinde de comună. Poți schimba locația oricând la ☰ → Setări → <b>📍 Locație și sărbători legale</b>. Este valabilă pentru toate calendarele tale."],
+    feiertage:["Sărbători legale și zile speciale","Toate sărbătorile legale din landul tău, precum și Ajunul Crăciunului și Revelionul sunt <b>roșii și libere</b>, fiecare cu simbolul său. Sub fiecare lună sunt sărbătorile și zilele speciale precum Sfântul Nicolae sau Ziua Mamei. 🕑 marchează schimbarea orei, cu 14 zile înainte apare sus un aviz."],
     menue:["Meniul ☰","Prin ☰ din dreapta sus ajungi la toate paginile: statistici, înregistrările mele, notițe, agendă telefonică, prezentare anuală, partener, plan de ture, prezentare, zile de naștere, rutine, setări, ce e nou, copie de siguranță și acest ghid. Pe fiecare dintre aceste pagini, în dreapta jos plutește butonul albastru <b>‹ Calendar</b>. Cu el te întorci imediat la calendar de oriunde, fără să derulezi în sus. Meniul este împărțit în trei grupe: <b>Calendar</b>, <b>Familie și contacte</b> și <b>Aplicație</b>."],
     statistik:["Statistici","Toate contoarele unui an dintr-o privire, plus orele suplimentare pe lună sub formă de bare. Cu ‹ › schimbi anul."],
     statistik2:["Calendar anual și salvare","Mai jos: calendarul anual compact cu înregistrările tale. Dedesubt îl salvezi ca <b>📄 PDF color</b> sau <b>🖨️ alb-negru</b> (înregistrări cu chenar punctat și codurile U, TZ, AG, K, SU). Urmează apoi toate înregistrările pe tipuri și butoanele de salvare pentru <b>PDF</b>, <b>tabel Excel</b> și <b>copie de siguranță</b>."],
@@ -1013,7 +1087,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     versionen:["Что нового","В ☰ → <b>🆕 Что нового</b> видна текущая версия приложения и что когда изменилось в какой версии. Номер версии также указан в разделе «О приложении»."],
     kalendereintrag:["В календарь телефона","После сохранения заметки её можно перенести кнопкой <b>📅 Внести в Google Календарь</b>. Google Календарь откроется с готовым событием, нужно только нажать «Сохранить»."],
     ueberstunden:["Сверхурочные","Нажми на день → <b>⏱ Записать сверхурочные</b>. Укажи начало, конец и перерыв, часы считаются автоматически, даже через полночь. У дней со сверхурочными бирюзовая полоска сверху. Баланс виден вверху под <b>ÜS</b>. Для <b>отгула</b> указываешь, сколько часов вычитается в этот день (по умолчанию — из настроек). Позже это можно изменить, нажав на день."],
-    feiertage:["Праздники и особые дни","Все праздники Баварии, а также Сочельник и канун Нового года <b>красные и выходные</b>, у каждого свой значок. Под каждым месяцем перечислены праздники и особые дни, например День святого Николая или День матери. 🕑 отмечает перевод часов, за 14 дней вверху появляется напоминание."],
+    standort:["Место и праздники", "При первом запуске приложение спрашивает, где ты работаешь. Введи <b>почтовый индекс или город</b> и нажми на результат: приложение определит федеральную землю и добавит нужные праздники. Ниже показаны все праздники года. В Баварии есть отметка для Успения Богородицы, в Саксонии и Тюрингии — для праздника Тела Христова, потому что там это зависит от общины. Место можно изменить в любое время: ☰ → Настройки → <b>📍 Место и праздники</b>. Оно действует для всех твоих календарей."],
+    feiertage:["Праздники и особые дни","Все праздники твоей федеральной земли, а также Сочельник и канун Нового года <b>красные и выходные</b>, у каждого свой значок. Под каждым месяцем перечислены праздники и особые дни, например День святого Николая или День матери. 🕑 отмечает перевод часов, за 14 дней вверху появляется напоминание."],
     menue:["Меню ☰","Через ☰ вверху справа открываются все страницы: статистика, мои записи, заметки, телефонная книга, обзор года, партнёр, график смен, обзор, дни рождения, рутины, настройки, что нового, резервная копия и эта инструкция. На каждой из этих страниц внизу справа плавает синяя кнопка <b>‹ Календарь</b>. Она отовсюду сразу возвращает в календарь, без прокрутки наверх. Меню разделено на три группы: <b>Календарь</b>, <b>Семья и контакты</b> и <b>Приложение</b>."],
     statistik:["Статистика","Все счётчики года с первого взгляда, плюс твои сверхурочные по месяцам в виде столбиков. ‹ › меняет год."],
     statistik2:["Годовой календарь и сохранение","Ниже: компактный годовой календарь с твоими записями. Под ним его можно сохранить как <b>📄 цветной PDF</b> или <b>🖨️ чёрно-белый</b> (записи с пунктирной рамкой и кодами U, TZ, AG, K, SU). Затем идут все записи по типам и кнопки сохранения для <b>PDF</b>, <b>таблицы Excel</b> и <b>резервной копии</b>."],
@@ -1053,7 +1128,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     versionen:["Co nowego","W ☰ → <b>🆕 Co nowego</b> widzisz aktualną wersję aplikacji i co kiedy zmieniło się w której wersji. Numer wersji jest też w „O aplikacji“."],
     kalendereintrag:["Do kalendarza w telefonie","Po zapisaniu notatki możesz ją przenieść przyciskiem <b>📅 Dodaj do Kalendarza Google</b>. Kalendarz Google otworzy się z gotowym wydarzeniem, wystarczy dotknąć „Zapisz”."],
     ueberstunden:["Nadgodziny","Dotknij dnia → <b>⏱ Wpisz nadgodziny</b>. Wpisz od, do i przerwę, godziny liczą się automatycznie, także przez północ. Dni z nadgodzinami mają turkusowy pasek u góry. Saldo widzisz u góry pod <b>ÜS</b>. Przy <b>odbiorze nadgodzin</b> wpisujesz, ile godzin ma być odliczone w tym dniu (domyślnie z ustawień). Później zmienisz to, dotykając dnia."],
-    feiertage:["Święta i dni szczególne","Wszystkie święta w Bawarii oraz Wigilia i Sylwester są <b>czerwone i wolne</b>, każde z własnym symbolem. Pod każdym miesiącem znajdziesz święta i dni szczególne, takie jak Mikołajki czy Dzień Matki. 🕑 oznacza zmianę czasu, 14 dni wcześniej u góry pojawia się przypomnienie."],
+    standort:["Lokalizacja i święta", "Przy pierwszym uruchomieniu aplikacja pyta, gdzie pracujesz. Wpisz <b>kod pocztowy lub miejscowość</b> i dotknij wyniku: aplikacja rozpozna land i doda właściwe święta. Poniżej widzisz wszystkie święta roku. W Bawarii jest zaznaczenie dla Wniebowzięcia NMP, w Saksonii i Turyngii dla Bożego Ciała, bo tam zależy to od gminy. Lokalizację zmienisz w każdej chwili: ☰ → Ustawienia → <b>📍 Lokalizacja i święta</b>. Obowiązuje dla wszystkich twoich kalendarzy."],
+    feiertage:["Święta i dni szczególne","Wszystkie święta w twoim landzie oraz Wigilia i Sylwester są <b>czerwone i wolne</b>, każde z własnym symbolem. Pod każdym miesiącem znajdziesz święta i dni szczególne, takie jak Mikołajki czy Dzień Matki. 🕑 oznacza zmianę czasu, 14 dni wcześniej u góry pojawia się przypomnienie."],
     menue:["Menu ☰","Przez ☰ u góry po prawej dojdziesz do wszystkich stron: statystyka, moje wpisy, notatki, książka telefoniczna, przegląd roku, partner, grafik zmian, przegląd, urodziny, rutyny, ustawienia, co nowego, kopia zapasowa i ta instrukcja. Na każdej z tych stron na dole po prawej unosi się niebieski przycisk <b>‹ Kalendarz</b>. Z każdego miejsca wraca od razu do kalendarza, bez przewijania do góry. Menu jest podzielone na trzy grupy: <b>Kalendarz</b>, <b>Rodzina i kontakty</b> oraz <b>Aplikacja</b>."],
     statistik:["Statystyka","Wszystkie liczniki roku na jeden rzut oka, do tego twoje nadgodziny w miesiącach jako słupki. ‹ › zmienia rok."],
     statistik2:["Kalendarz roczny i zapisywanie","Niżej: kompaktowy kalendarz roczny z twoimi wpisami. Pod nim możesz go zapisać jako <b>📄 kolorowy PDF</b> albo <b>🖨️ czarno-biały</b> (wpisy z przerywaną ramką i skrótami U, TZ, AG, K, SU). Dalej są wszystkie wpisy według rodzaju i przyciski zapisu dla <b>PDF</b>, <b>tabeli Excel</b> i <b>kopii zapasowej</b>."],
@@ -1111,7 +1187,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const ck=k=>CUR&&CALK.includes(k)?"sp_c_"+CUR+"_"+k:k;
   const store = {
     get(k,d){try{const v=localStorage.getItem(ck(k));return v==null?d:JSON.parse(v)}catch(e){return d}},
-    set(k,v){if(PV&&PVKEYS.includes(k))return;try{localStorage.setItem(ck(k),JSON.stringify(v))}catch(e){}}
+    set(k,v){if(PV&&PVKEYS.includes(k))return;try{localStorage.setItem(ck(k),JSON.stringify(v))}catch(e){setTimeout(()=>toast("⚠️ Speichern nicht möglich! Der Eintrag geht beim Schließen verloren. Bitte eine Sicherung speichern."),400)}}
   };
 
   const dn = (y,m,d)=>Math.round(Date.UTC(y,m,d)/864e5);
@@ -1173,25 +1249,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function used(y,t){let c=0;for(const k in vac){const n=+k;if(vac[k]===t&&shift(n)!=="X"&&!holiday(n)&&fromDn(n).y===y)c++  /* Feiertage kosten keinen Urlaubstag */}return c}
   const left = (y,t)=>quota[t]-used(y,t);
 
-  // Gesetzliche Feiertage Bayern
+  // Gesetzliche Feiertage je Bundesland
+  // Standort: st = Bundesland, name = Ort, mh = Mariä Himmelfahrt (Bayern), aug = Augsburger Friedensfest, fl = Fronleichnam (Teile von Sachsen/Thüringen)
+  const STATES={BW:"Baden-Württemberg",BY:"Bayern",BE:"Berlin",BB:"Brandenburg",HB:"Bremen",HH:"Hamburg",HE:"Hessen",MV:"Mecklenburg-Vorpommern",NI:"Niedersachsen",NW:"Nordrhein-Westfalen",RP:"Rheinland-Pfalz",SL:"Saarland",SN:"Sachsen",ST:"Sachsen-Anhalt",SH:"Schleswig-Holstein",TH:"Thüringen"};
+  const cleanLoc=l=>l&&STATES[l.st]?{st:l.st,name:String(l.name||"").slice(0,80),mh:l.mh!==false,aug:!!l.aug,fl:!!l.fl}:null;
+  const LOC0={st:"BY",name:"",mh:true,aug:false,fl:false}; // ohne Angabe: Bayern mit Mariä Himmelfahrt (wie bis Version 2.9)
+  const ownLoc=()=>cleanLoc(store.get("sp_loc",null))||LOC0;
+  let loc=ownLoc(); // beim Partner-Plan vorübergehend dessen Bundesland
+  const locText=l=>(l.name?l.name+", ":"")+STATES[l.st];
+  function setLoc(l){l=cleanLoc(l);if(!l)return;loc=l;store.set("sp_loc",l);repaintAll()}
   const holCache={};
   function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return dn(y,mo-1,da)}
-  function holidays(y){
-    if(holCache[y])return holCache[y];
-    const e=easter(y), M=new Map([
-      [dn(y,0,1),"Neujahr"],[dn(y,0,6),"Heilige Drei Könige"],[e-2,"Karfreitag"],[e+1,"Ostermontag"],
-      [dn(y,4,1),"Tag der Arbeit"],[e+39,"Christi Himmelfahrt"],[e+50,"Pfingstmontag"],[e+60,"Fronleichnam"],
-      [dn(y,7,15),"Mariä Himmelfahrt"],[dn(y,9,3),"Tag der Deutschen Einheit"],[dn(y,10,1),"Allerheiligen"],
-      [dn(y,11,24),"Heiligabend"],[dn(y,11,25),"1. Weihnachtstag"],[dn(y,11,26),"2. Weihnachtstag"],[dn(y,11,31),"Silvester"]]);
-    return holCache[y]=M;
+  function holidays(y){ const k=loc.st+(loc.mh?1:0)+(loc.aug?1:0)+(loc.fl?1:0)+y; return holCache[k]||(holCache[k]=holidaysFor(y,loc)) }
+  function holidaysFor(y,l){
+    const e=easter(y), st=l.st, is=(...a)=>a.includes(st), L=[
+      [dn(y,0,1),"Neujahr"],[e-2,"Karfreitag"],[e+1,"Ostermontag"],[dn(y,4,1),"Tag der Arbeit"],[e+39,"Christi Himmelfahrt"],[e+50,"Pfingstmontag"],
+      [dn(y,9,3),"Tag der Deutschen Einheit"],[dn(y,11,24),"Heiligabend"],[dn(y,11,25),"1. Weihnachtstag"],[dn(y,11,26),"2. Weihnachtstag"],[dn(y,11,31),"Silvester"]];
+    if(is("BW","BY","ST"))L.push([dn(y,0,6),"Heilige Drei Könige"]);
+    if((st==="BE"&&y>=2019)||(st==="MV"&&y>=2023))L.push([dn(y,2,8),"Frauentag"]);
+    if(st==="BB")L.push([e,"Ostersonntag"],[e+49,"Pfingstsonntag"]);
+    if(st==="BE"&&(y===2020||y===2025))L.push([dn(y,4,8),"Tag der Befreiung"]);
+    if(st==="BE"&&y===2028)L.push([dn(y,5,17),"Jahrestag 17. Juni 1953"]);
+    if(is("BW","BY","HE","NW","RP","SL")||(is("SN","TH")&&l.fl))L.push([e+60,"Fronleichnam"]);
+    if(st==="BY"&&l.aug)L.push([dn(y,7,8),"Augsburger Friedensfest"]);
+    if(st==="SL"||(st==="BY"&&l.mh))L.push([dn(y,7,15),"Mariä Himmelfahrt"]);
+    if(st==="TH"&&y>=2019)L.push([dn(y,8,20),"Weltkindertag"]);
+    if(is("BB","MV","SN","ST","TH")||y===2017||(y>=2018&&is("HB","HH","NI","SH")))L.push([dn(y,9,31),"Reformationstag"]);
+    if(is("BW","BY","NW","RP","SL"))L.push([dn(y,10,1),"Allerheiligen"]);
+    if(st==="SN"){const d=dn(y,10,22);L.push([d-(fromDn(d).w+4)%7,"Buß- und Bettag"])} // Mittwoch vor dem 23.11.
+    return new Map(L.sort((a,b)=>a[0]-b[0]));
   }
   const holiday = n=>holidays(fromDn(n).y).get(n);
   // Bildchen für Feiertage und besondere Tage (Festtage zählen nicht als Feiertag)
   const ICON={"Neujahr":"🍀","Heilige Drei Könige":"👑","Karfreitag":"✝️","Ostermontag":"🐰","Tag der Arbeit":"🌷","Christi Himmelfahrt":"☁️","Pfingstmontag":"🕊️","Fronleichnam":"🌸","Mariä Himmelfahrt":"🌻","Tag der Deutschen Einheit":"🇩🇪","Allerheiligen":"🕯️","1. Weihnachtstag":"🎅","2. Weihnachtstag":"🎁",
-    "Faschingsdienstag":"🎭","Faschingsbeginn":"🎉","Weiberfastnacht":"🎭","Rosenmontag":"🎊","Ostersonntag":"🥚","Muttertag":"💐","Nikolaus":"🎅","Heiligabend":"🎄","Silvester":"🎆","Sommerzeit":"🕑","Winterzeit":"🕑"};
+    "Faschingsdienstag":"🎭","Faschingsbeginn":"🎉","Weiberfastnacht":"🎭","Rosenmontag":"🎊","Ostersonntag":"🥚","Muttertag":"💐","Nikolaus":"🎅","Heiligabend":"🎄","Silvester":"🎆","Pfingstsonntag":"🕊️","Reformationstag":"⛪","Frauentag":"👩","Weltkindertag":"🧒","Buß- und Bettag":"🙏","Augsburger Friedensfest":"🕊️","Tag der Befreiung":"🕊️","Jahrestag 17. Juni 1953":"🏛️","Sommerzeit":"🕑","Winterzeit":"🕑"};
   const spCache={};
   function specials(y){ if(spCache[y])return spCache[y]; const e=easter(y), may1=dn(y,4,1), w=fromDn(may1).w;
-    return spCache[y]=new Map([[dn(y,10,11),"Faschingsbeginn"],[e-52,"Weiberfastnacht"],[e-48,"Rosenmontag"],[e-47,"Faschingsdienstag"],[e,"Ostersonntag"],[may1+((7-w)%7)+7,"Muttertag"],[dn(y,11,6),"Nikolaus"]]); }
+    return spCache[y]=new Map([[dn(y,10,11),"Faschingsbeginn"],[e-52,"Weiberfastnacht"],[e-48,"Rosenmontag"],[e-47,"Faschingsdienstag"],[e,"Ostersonntag"],[e+49,"Pfingstsonntag"],[may1+((7-w)%7)+7,"Muttertag"],[dn(y,11,6),"Nikolaus"]]); }
   const dst = n=>{const y=fromDn(n).y;return n===dstDay(y,2)?"Sommerzeit":n===dstDay(y,9)?"Winterzeit":null};
   function dstDay(y,m){const l=dn(y,m+1,0);return l-fromDn(l).w} // letzter Sonntag im Monat
   const DST_TXT={Sommerzeit:"Zeitumstellung: Uhr wird nachts von 2 auf 3 Uhr vorgestellt. Die Nacht ist eine Stunde kürzer.",Winterzeit:"Zeitumstellung: Uhr wird nachts von 3 auf 2 Uhr zurückgestellt. Die Nacht ist eine Stunde länger."};
@@ -1202,7 +1296,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const label = n=>{const t=vt(n);return t?TYPE[t].name:NAMES[shift(n)]};
 
   const hm = m=>{const s=m<0?"−":"";m=Math.abs(Math.round(m));const h=Math.floor(m/60),r=m%60;return s+h+(r?","+String(Math.round(r/60*100)).padStart(2,"0").replace(/0$/,""):"")+" h"};
-  const hShort = m=>{const v=Math.round(m/60*10)/10;return String(v).replace(".",",").replace("-","−")};
+  const hShort = m=>{const v=Math.round(m/60*100)/100;return String(v).replace(".",",").replace("-","−")};
   const toMin = t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
   function otMinutes(from,to,pause){let d=toMin(to)-toMin(from);if(d<=0)d+=1440;return Math.max(0,d-(pause||0))}
   const otOn = n=>ot.filter(o=>o.d===n);
@@ -1260,7 +1354,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(t){if(s!=="X"&&!holiday(n))c[t]++}else if(s!=="X")c[s]++;
       const h=holiday(n),sp=special(n),ds=dst(n);if(ds)hs.push('<li><span class="ic">🕑</span><b style="color:var(--muted)!important">'+fromDn(n).d+'.'+(fromDn(n).m+1)+'.</b><span>Zeitumstellung, '+(ds==="Sommerzeit"?'Uhr 2→3 vor':'Uhr 3→2 zurück')+'</span></li>');if(h||sp){const o=fromDn(n);hs.push('<li><span class="ic">'+icon(n)+'</span><b'+(h?'':' style="color:var(--muted)!important"')+'>'+o.d+'.'+(o.m+1)+'.</b><span>'+(h||sp+' (kein Feiertag)')+' · '+label(n)+'</span></li>')}
       bdOn(n).forEach(b=>{const o=fromDn(n),a=bdAge(b,n);hs.push('<li class="bdli"><span class="ic">🎂</span><b>'+o.d+'.'+(o.m+1)+'.</b><span><span class="nt">'+escEarly(b.name)+'</span>'+(a!=null?' <span>wird '+a+'</span>':'')+'</span></li>')})});
-    let fts=0;sec.querySelectorAll("[data-d]").forEach(e=>{const n=+e.dataset.d;if(holiday(n)&&shift(n)!=="X")fts++});
+    let fts=0;sec.querySelectorAll("[data-d]").forEach(e=>{const n=+e.dataset.d;if(holiday(n)&&rawShift(n)!=="X")fts++});
     sec.querySelector(".mstat").textContent = (c.F+c.S+c.N)+" Schichten"+(fts?" · "+fts+" FT":"")+(c.U?" · "+c.U+" U":"")+(c.TZ?" · "+c.TZ+" TZ":"")+(c.AG?" · "+c.AG+" AG":"")+(c.K?" · "+c.K+" K":"")+(c.SU?" · "+c.SU+" SU":"");
     const ul=sec.querySelector(".hol"); ul.innerHTML=hs.join(""); ul.hidden=!hs.length;
   }
@@ -1325,7 +1419,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="badge" style="background:'+bg+';color:'+ink+'">'+(t?TYPE[t].short:s==="X"?"–":s)+'</div>'+
       '<div style="min-width:0"><div class="t1">Heute · '+fmtS(TODAY)+(holiday(TODAY)?' · '+holiday(TODAY):'')+'</div><div class="t2">'+label(TODAY)+' <span>· '+next+'</span></div></div>';
     const dn2=[dstDay(fromDn(TODAY).y,2),dstDay(fromDn(TODAY).y,9),dstDay(fromDn(TODAY).y+1,2)].find(d=>d>=TODAY&&d-TODAY<=14), bar=document.getElementById("dstBar");
-    if(dn2!=null){const sp=dst(dn2),k=dn2-TODAY;bar.hidden=false;bar.innerHTML='🕑 <b>'+(k===0?'Heute Nacht':k===1?'Morgen':'In '+k+' Tagen')+'</b> ('+fmtS(dn2)+'): '+(sp==="Sommerzeit"?'Uhr 2→3 vorstellen':'Uhr 3→2 zurückstellen')+(shift(dn2-1)==="N"?' · Nachtschicht '+(sp==="Sommerzeit"?'1 h kürzer':'1 h länger'):'');bar.dataset.go=dn2}
+    if(dn2!=null){const sp=dst(dn2),k=dn2-TODAY,done=k===0&&new Date().getHours()>=3;bar.hidden=false;bar.innerHTML='🕑 <b>'+(k===0?(done?'Letzte Nacht':'Heute Nacht'):k===1?'Heute Nacht':'In '+k+' Tagen')+'</b> ('+fmtS(dn2)+'): '+(sp==="Sommerzeit"?(done?'Uhr wurde von 2 auf 3 vorgestellt':'Uhr 2→3 vorstellen'):(done?'Uhr wurde von 3 auf 2 zurückgestellt':'Uhr 3→2 zurückstellen'))+(shift(dn2-1)==="N"?' · Nachtschicht '+(sp==="Sommerzeit"?'1 h kürzer':'1 h länger'):'');bar.dataset.go=dn2}
     else bar.hidden=true;
     { const kb=document.getElementById("bakBar"), last=+store.get("sp_lastbak",0)||0, sn=+store.get("sp_baksnooze",0)||0, days=Math.floor((Date.now()-last)/864e5); // Erinnerung: letzte Sicherung älter als 30 Tage
       const show=!PV&&TAB==="me"&&Object.keys(vac).length+Object.keys(notes).length+ot.length>=5&&(!last||days>=30)&&Date.now()-sn>30*864e5;
@@ -1591,9 +1685,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   // ---------- Sheets ----------
   const sheet=document.getElementById("sheet"), scrim=document.getElementById("scrim");
-  function openSheet(html){sheet.innerHTML='<div class="grab"></div>'+html;sheet.hidden=false;scrim.hidden=false}
+  function openSheet(html){sheet.innerHTML='<div class="shead"><i class="grab"></i><button type="button" class="sx" data-x="1" aria-label="Schließen">✕</button></div>'+html;sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0}
   function closeSheet(){sheet.hidden=true;scrim.hidden=true}
   scrim.onclick=closeSheet;
+  // ✕ oben: jedes Fenster lässt sich immer schließen, egal wie klein das Handy oder wie groß die Schrift ist (Samsung)
+  sheet.addEventListener("click",e=>{if(e.target.closest("[data-x]")){e.stopImmediatePropagation();closeSheet()}},true);
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();cancelPick()}});
 
   // ---------- Urlaub eintragen ----------
@@ -1684,8 +1780,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Schritt 3: kleiner Kalender zum Auswählen von–bis
   function openPicker(start,ty,opt){
     opt=opt||{}; const st={a:opt.a!=null?opt.a:start,b:opt.b!=null?opt.b:null,y:fromDn(start).y,m:fromDn(start).m,h:opt.agh!=null?opt.agh:opt.replace?agH(opt.replace[0]):otCfg.agHours};
-    function count(){ if(st.b==null)return null; let d=0,w=0,add=0,clash=[],hol=0;
-      for(let i=st.a;i<=st.b;i++){d++; if(shift(i)!=="X"){w++; const o=vt(i); if(o&&o!==ty)clash.push(o); if(holiday(i)){hol++;continue} if(o!==ty||(opt.replace&&i>=opt.replace[0]&&i<=opt.replace[1]))add++}} return {d,w,add,clash,hol}; }
+    const inOld=i=>opt.replace&&i>=opt.replace[0]&&i<=opt.replace[1];
+    function count(){ if(st.b==null)return null; let d=0,w=0,hol=0; const clash=[],per={};
+      for(let i=st.a;i<=st.b;i++){d++; const y=fromDn(i).y; per[y]=per[y]||0;
+        if(shift(i)!=="X"){w++; const o=vt(i); if(o&&o!==ty)clash.push(o); if(o!==ty||inOld(i))per[y]++}
+        else if(holiday(i)&&rawShift(i)!=="X")hol++}
+      return {d,w,per,clash,hol}; }
+    // Tage des alten Zeitraums (beim Ändern), die im Jahr y wieder frei werden
+    const freed=y=>{let c=0;if(opt.replace)for(let i=opt.replace[0];i<=opt.replace[1];i++)if(vt(i)===ty&&shift(i)!=="X"&&fromDn(i).y===y)c++;return c};
     function render(){
       const first=dn(st.y,st.m,1), days=new Date(Date.UTC(st.y,st.m+1,0)).getUTCDate(), lead=(fromDn(first).w+6)%7;
       let cells="";
@@ -1693,23 +1795,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       for(let d=0;d<days;d++){const n=first+d,s=shift(n),end=st.b==null?st.a:st.b,inr=n>=st.a&&n<=end;
         const cls="pkd "+s+(inr?" in":"")+(n===st.a||n===st.b?" edge":"")+(holiday(n)?" hf":"")+(vt(n)?" has":"");
         cells+='<button type="button" class="'+cls+'" data-pd="'+n+'"><b>'+(d+1)+'</b><i>'+(vt(n)||(s==="X"?"":s))+'</i></button>';}
-      const c=count(), y=fromDn(st.a).y, T=TYPE[ty];
+      const c=count(), T=TYPE[ty];
       let info;
       if(st.b==null) info=L('Von <b>'+dShort(st.a)+'</b>: jetzt den <b>letzten Tag</b> antippen','From <b>'+dShort(st.a)+'</b>: now tap the <b>last day</b>','Başlangıç <b>'+dShort(st.a)+'</b>: şimdi <b>son güne</b> dokun','De la <b>'+dShort(st.a)+'</b>: acum atinge <b>ultima zi</b>','С <b>'+dShort(st.a)+'</b>: теперь нажми <b>последний день</b>','Od <b>'+dShort(st.a)+'</b>: teraz dotknij <b>ostatniego dnia</b>');
       else {
         info='Von <b>'+dShort(st.a)+'</b> bis <b>'+dShort(st.b)+'</b><br>'+c.d+' Kalendertage, davon <b>'+c.w+' Schichttage</b>'+
           (c.hol?' ('+c.hol+(c.hol===1?' Feiertag zählt':' Feiertage zählen')+' nicht)':'')+'<br>→ ';
-        info+= T.quota ? c.add+' '+ty+' werden abgezogen, danach '+(left(y,ty)-c.add+(opt.replace?(()=>{let r=0;for(let i=opt.replace[0];i<=opt.replace[1];i++)if(vt(i)===ty&&shift(i)!=="X"&&!holiday(i))r++;return r})():0))+' von '+quota[ty]+' übrig'
-                       : c.add+' '+T.name+'-Tage werden gezählt, dann '+(used(y,ty)+c.add)+' in '+y;
+        const ys=Object.keys(c.per).map(Number), many=ys.length>1; // über den Jahreswechsel: jedes Jahr getrennt rechnen
+        info+= !c.w ? '<b>Hier liegt kein Schichttag, es gibt nichts einzutragen.</b>' : ys.map(y=>{const add=c.per[y];
+          return (many?'<b>'+y+':</b> ':'')+(T.quota ? add+' '+ty+' werden abgezogen, danach '+(left(y,ty)+freed(y)-add)+' von '+quota[ty]+' übrig'
+                         : add+' '+T.name+'-Tage werden gezählt, dann '+(used(y,ty)-freed(y)+add)+' in '+y)}).join('<br>');
         if(c.clash.length){const k=[...new Set(c.clash)].map(x=>TYPE[x].name).join(", ");
           info+='<br>'+c.clash.length+' Tag(e) mit '+k+' werden ersetzt'+(c.clash.some(x=>TYPE[x].quota)?' (der Urlaub wird dir gutgeschrieben)':'')+'.';}
       }
-      sheet.innerHTML='<div class="grab"></div><h3>'+T.name+': Zeitraum</h3>'+
+      sheet.innerHTML='<div class="shead"><i class="grab"></i><button type="button" class="sx" data-x="1" aria-label="Schließen">✕</button></div><h3>'+T.name+': Zeitraum</h3>'+
         '<div class="pkbar"><button type="button" class="iconbtn sq" data-nav="-1" aria-label="Vorheriger Monat">‹</button><strong>'+MONTHS[st.m]+' '+st.y+'</strong><button type="button" class="iconbtn sq" data-nav="1" aria-label="Nächster Monat">›</button></div>'+
         '<div class="pk" style="--sel:'+T.col+';--selink:'+T.ink+'"><span class="h">Mo</span><span class="h">Di</span><span class="h">Mi</span><span class="h">Do</span><span class="h">Fr</span><span class="h">Sa</span><span class="h">So</span>'+cells+'</div>'+
         '<p class="pkinfo">'+info+'</p>'+
         (ty==="AG"?'<label class="f" for="agPkH">Stunden, die pro Tag abgezogen werden<input type="number" id="agPkH" class="inp" min="0" max="24" step="0.25" inputmode="decimal" value="'+st.h+'"></label><div class="err" id="agErr"></div>':'')+
-        '<button class="btn ty half" '+tyStyle(ty)+' data-a="ok"'+(st.b==null?' disabled':'')+'>'+T.name+' eintragen</button>'+
+        '<button class="btn ty half" '+tyStyle(ty)+' data-a="ok"'+(!c||!c.w?' disabled':'')+'>'+T.name+' eintragen</button>'+
         '<button class="btn half" data-a="close">Abbrechen</button>';
       const hi=document.getElementById("agPkH"); if(hi)hi.oninput=()=>{st.h=hi.value};
     }
@@ -1721,7 +1825,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(st.b!=null){st.a=n;st.b=null} else if(n<st.a){st.b=st.a;st.a=n} else st.b=n;
         render();return}
       if(a==="ok"&&st.b!=null){ let h=null; if(ty==="AG"){h=numH(st.h); if(h==null){document.getElementById("agErr").textContent="Bitte Stunden zwischen 0 und 24 eintragen.";return}}
-        if(opt.replace){for(let i=opt.replace[0];i<=opt.replace[1];i++)if(vt(i)===ty)delete vac[i]} for(let i=st.a;i<=st.b;i++) if(shift(i)!=="X"){vac[i]=ty; if(h!=null)setAgH(i,h)} saveVac();repaintAll(); if(opt.replace){closeSheet();refreshOverlays();toast("Zeitraum geändert");return} let f=st.a; while(shift(f)==="X"&&f<st.b)f++; let l=st.b; while(shift(l)==="X"&&l>f)l--; noteSheet(f,{prompt:true,to:l>f?l:null})}
+        if(opt.replace){for(let i=opt.replace[0];i<=opt.replace[1];i++)if(vt(i)===ty)delete vac[i]} for(let i=st.a;i<=st.b;i++) if(shift(i)!=="X"){vac[i]=ty; if(h!=null)setAgH(i,h)} saveVac(); let f=st.a; while(shift(f)==="X"&&f<st.b)f++; let l=st.b; while(shift(l)==="X"&&l>f)l--;
+        if(opt.replace){const o=opt.replace[0],nt=notes[o]; if(nt&&nt.to&&(f===o||!notes[f])){delete notes[o];notes[f]={t:nt.t,to:l>f?l:null};saveNotes()} // Notiz zum Zeitraum wandert mit
+          repaintAll();closeSheet();refreshOverlays();toast("Zeitraum geändert");return}
+        repaintAll(); noteSheet(f,{prompt:true,to:l>f?l:null})}
       if(a==="close")closeSheet();
     };
   }
@@ -1743,7 +1850,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     yv.innerHTML='<div class="yvbar"><button type="button" class="iconbtn sq" data-y="-1" aria-label="Vorheriges Jahr">‹</button><strong>'+y+'</strong><button type="button" class="iconbtn sq" data-y="1" aria-label="Nächstes Jahr">›</button><button type="button" class="iconbtn" data-y="x">Schließen</button></div>'+
       '<div class="yvact"><button type="button" class="btn primary" data-y="pdf">📄 Als PDF speichern und drucken</button><button type="button" class="btn" data-y="pdfbw" style="margin-top:8px">🖨️ Schwarz-Weiß-PDF <small>&nbsp;für Drucker ohne Farbe, spart Tinte</small></button></div>'+
       '<p class="yvhint">Das PDF öffnest du nach dem Speichern auf dem Handy und druckst es über „Drucken“ oder „Teilen → Drucken“.</p>'+
-      '<div class="a4wrap"><div class="a4"><div class="a4head"><span>Schichtplan '+y+(PV?' · '+esc(PV.n):'')+'</span><small>'+(base==="none"?'Bayern':'17,5-Modell · Bayern')+'</small></div>'+
+      '<div class="a4wrap"><div class="a4"><div class="a4head"><span>Schichtplan '+y+(PV?' · '+esc(PV.n):'')+'</span><small>'+(base==="none"?'':'17,5-Modell · ')+esc(locText(loc))+'</small></div>'+
       '<div class="ygrid">'+months+'</div>'+
       '<div class="a4foot"><div class="lg"><span class="yd F">F</span>Früh <span class="yd S">S</span>Spät <span class="yd N">N</span>Nacht <span class="yd X">&nbsp;</span>Frei <span class="yd X hf">&nbsp;</span>Feiertag (frei) <span class="weleg"></span>Wochenende</div>'+
       '<div class="sum">Früh '+cnt.F+' · Spät '+cnt.S+' · Nacht '+cnt.N+' · Schichten gesamt '+(cnt.F+cnt.S+cnt.N)+' · Feiertage auf Schichttagen '+ftInShift(y)+'</div>'+
@@ -1787,11 +1894,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       navigator.clipboard?.writeText(ta.value).then(()=>toast("Kopiert"),()=>{ta.select();toast("Text markiert, jetzt kopieren")}) ?? (ta.select(),toast("Text markiert, jetzt kopieren"));};
   }
   function backupData(){ if(TAB!=="me")switchTab("me",true); // Sicherung immer vom eigenen Kalender, nicht vom gerade gewählten Reiter
-    return {app:"schichtplan-17-5",version:1,saved:todayIso(),myname:store.get("sp_myname",""),anchor:iso(anchor),quota,vac,colors,anim:animOn,notes,contacts,ot,otCfg,models,partners:store.get("sp_partners",[]),routines,base,bdays,bdLead,shT:store.get("sp_shtimes",null),cals,calData:(()=>{const o={};Object.keys(localStorage).filter(k=>k.startsWith("sp_c_")).forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o})()}}
+    return {app:"schichtplan-17-5",version:1,saved:todayIso(),myname:store.get("sp_myname",""),anchor:iso(anchor),quota,vac,colors,anim:animOn,notes,contacts,ot,otCfg,models,loc,partners:store.get("sp_partners",[]),routines,base,bdays,bdLead,shT:store.get("sp_shtimes",null),cals,calData:(()=>{const o={};Object.keys(localStorage).filter(k=>k.startsWith("sp_c_")).forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o})()}}
   function saveBackup(){const j=JSON.stringify(backupData()); store.set("sp_lastbak",Date.now()); renderToday(); saveFile("Schichtplaner-Sicherung-"+todayIso()+".json",j,j)}
   function parseBackup(txt){
     let d; try{d=JSON.parse(txt)}catch(e){return null}
-    if(!d||d.app!=="schichtplan-17-5"||typeof d.vac!=="object")return null;
+    if(!d||d.app!=="schichtplan-17-5"||!d.vac||typeof d.vac!=="object")return null;
     for(const k in d.vac){if(!TYPE[d.vac[k]]||!/^\d+$/.test(k))return null}
     return d;
   }
@@ -1805,7 +1912,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const show=txt=>{const d=parseBackup(txt), box=document.getElementById("bkConfirm"), er=document.getElementById("bkErr");
       if(!d){er.textContent="Das ist keine gültige Schichtplaner-Sicherung. Bitte die .json-Datei aus „Sicherung speichern“ verwenden.";box.innerHTML="";return}
       er.textContent=""; const cnt={}; for(const k in d.vac)cnt[d.vac[k]]=(cnt[d.vac[k]]||0)+1;
-      box.innerHTML='<p>Sicherung vom <b>'+(d.saved||"?")+'</b>: '+(Object.keys(cnt).map(k=>cnt[k]+' '+k).join(", ")||"keine Einträge")+(d.notes?', '+Object.keys(d.notes).length+' Notizen':'')+(d.contacts?', '+d.contacts.length+' Telefonnummern':'')+(d.ot?', '+d.ot.length+' Überstunden-Einträge':'')+'.<br>Deine jetzigen Einträge werden dabei ersetzt.</p>'+
+      box.innerHTML='<p>Sicherung vom <b>'+esc(d.saved||"?")+'</b>: '+(Object.keys(cnt).map(k=>cnt[k]+' '+k).join(", ")||"keine Einträge")+(d.notes?', '+Object.keys(d.notes).length+' Notizen':'')+(d.contacts?', '+d.contacts.length+' Telefonnummern':'')+(d.ot?', '+d.ot.length+' Überstunden-Einträge':'')+'.<br>Deine jetzigen Einträge werden dabei ersetzt.</p>'+
         '<button class="btn primary" data-a="apply">Sicherung jetzt laden</button>';
       box.dataset.json=JSON.stringify(d);};
     document.getElementById("bkFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>show(String(r.result));r.readAsText(f)};
@@ -1831,6 +1938,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(Array.isArray(d.routines)){routines=d.routines.filter(x=>x&&x.name&&x.start);saveRoutines()}
         if(d.base==="none"||d.base==="175"){base=d.base;store.set("sp_base",base)}
         if(Array.isArray(d.partners)){try{partners=d.partners.filter(p=>p&&p.n&&p.a);savePartners()}catch(e){}}
+        if(d.loc)setLoc(d.loc);
         if(d.myname&&typeof d.myname==="string")store.set("sp_myname",d.myname.slice(0,40));
         shT=Object.assign({},SHT0,store.get("sp_shtimes",{})); renderTabs();
         store.set("sp_lastbak",Date.now());
@@ -1846,7 +1954,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else if(cur&&shift(n)==="X"&&!vt(n)){ /* freie Tage überbrücken */ const nx=(()=>{for(let i=n+1;i<a1;i++){if(vt(i))return vt(i)===cur.t?i:-1;if(shift(i)!=="X")return -1}return -1})(); if(nx>0){cur.last=n;continue} cur=null }
       else cur=null;
     }
-    out.forEach(e=>{e.count=e.days.filter(n=>shift(n)!=="X"&&!holiday(n)).length; e.hol=e.days.filter(n=>holiday(n)&&shift(n)!=="X").length});
+    out.forEach(e=>{e.count=e.days.filter(n=>shift(n)!=="X"&&!holiday(n)).length; e.hol=0; for(let n=e.first;n<=e.last;n++)if(holiday(n)&&rawShift(n)!=="X")e.hol++});
     return out;
   }
   function csvFor(y){
@@ -1882,7 +1990,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const BWINK={F:"#000000",S:"#000000",N:"#ffffff",X:"#7a7a7a"};
     const fill=c=>doc.setFillColor(...hex2rgb(c)), txt=c=>doc.setTextColor(...hex2rgb(c)), stroke=c=>doc.setDrawColor(...hex2rgb(c));
     doc.setFont("helvetica","bold");doc.setFontSize(22);txt("#1d1f24");doc.text((ent?"JAHRESKALENDER ":"SCHICHTPLAN ")+y+(PV?" · "+PV.n.toUpperCase():""),12,18);
-    doc.setFont("helvetica","normal");doc.setFontSize(9);txt("#6b6f78");doc.text(base==="none"?"Bayern":"17,5-Modell · Bayern",198,18,{align:"right"});
+    doc.setFont("helvetica","normal");doc.setFontSize(9);txt("#6b6f78");doc.text((base==="none"?"":"17,5-Modell · ")+locText(loc),198,18,{align:"right"});
     stroke("#1d1f24");doc.setLineWidth(.6);doc.line(12,21,198,21);
     const mw=58.6, gap=5.1, cw=mw/7, ch=6.3, top=27, mh=50;
     for(let m=0;m<12;m++){
@@ -1924,12 +2032,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     fy+=7;doc.setFont("helvetica","bold");doc.setFontSize(8);
     doc.text("Früh "+cnt.F+" · Spät "+cnt.S+" · Nacht "+cnt.N+" · Schichten gesamt "+(cnt.F+cnt.S+cnt.N)+" · Feiertage auf Schichttagen "+ftInShift(y),12,fy);
     if(ent){fy+=5;doc.setFont("helvetica","normal");doc.text("Urlaub "+used(y,"U")+" von "+quota.U+" · TZ "+used(y,"TZ")+" von "+quota.TZ+" · Ausgleich "+used(y,"AG")+" · Krank "+used(y,"K")+" · Sonderurlaub "+used(y,"SU")+"   (gezählt nur an Schichttagen)",12,fy)}
-    fy+=6;doc.setFontSize(7.2);const hl=[...holidays(y)];
-    hl.forEach(([n,name],i)=>{const col=Math.floor(i/5),row=i%5,yy=fy+row*4;let x=12+col*62;const o=fromDn(n);
+    fy+=6;doc.setFontSize(7.2);const hl=[...holidays(y)], per=Math.max(5,Math.ceil(hl.length/3));
+    hl.forEach(([n,name],i)=>{const col=Math.floor(i/per),row=i%per,yy=fy+row*4;let x=12+col*62;const o=fromDn(n);
       if(!bw){const im=emojiPng(ICON[name]);if(im)doc.addImage(im,"PNG",x,yy-2.8,3.4,3.4)}x+=bw?0:4.5;doc.setFont("helvetica","bold");txt(bw?"#000000":C.FT);doc.text(o.d+"."+(o.m+1)+".",x,yy);
       doc.setFont("helvetica","normal");txt("#1d1f24");doc.text(name,x+9,yy)});
     { const pc=printContacts(); if(pc.length){ // wichtige Telefonnummern unten drucken
-      let py=fy+5*4+3; stroke("#d8d6d0");doc.setLineWidth(.3);doc.line(12,py-3.5,198,py-3.5);
+      let py=fy+per*4+3; stroke("#d8d6d0");doc.setLineWidth(.3);doc.line(12,py-3.5,198,py-3.5);
       doc.setFont("helvetica","bold");doc.setFontSize(8);txt("#1d1f24");const lab=trS("Wichtige Nummern:");doc.text(lab,12,py);
       let x=12+doc.getTextWidth(pdfTxt(lab))+2;
       pc.forEach((c,i)=>{const a=c.who+" "+c.name+" ",b=c.tel+(i<pc.length-1?"   ·   ":"");doc.setFont("helvetica","normal");const wa=doc.getTextWidth(pdfTxt(a));doc.setFont("helvetica","bold");const wb=doc.getTextWidth(pdfTxt(b));
@@ -2112,10 +2220,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     sheet.onclick=ev=>{const a=ev.target.closest("[data-a]")?.dataset.a;if(!a)return;
       if(a==="nsave"){const v=document.getElementById("noteTxt").value.trim();
         if(v){notes[start]={t:v,to:cur.to&&cur.to!==start?cur.to:null}} else delete notes[start];
-        saveNotes();repaintAll();if(!nv.hidden)renderNotes();
+        saveNotes();repaintAll();refreshOverlays();
         if(v)return calAsk(start,cur.to&&cur.to!==start?cur.to:null,v);
-        closeSheet();toast("Notiz gelöscht");return}
-      if(a==="ndel"){delete notes[start];saveNotes();repaintAll();closeSheet();toast("Notiz gelöscht");if(!nv.hidden)renderNotes();return}
+        closeSheet();toast(ex?"Notiz gelöscht":"Keine Notiz gespeichert");return}
+      if(a==="ndel"){delete notes[start];saveNotes();repaintAll();closeSheet();toast("Notiz gelöscht");refreshOverlays();return}
       closeSheet();};
   }
   // In den Handy-Kalender übernehmen (Google Kalender öffnet sich mit fertig ausgefülltem Termin)
@@ -2202,7 +2310,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(a==="cdel"){ if(sheet.dataset.sure!=="1"){sheet.dataset.sure="1";ev.target.closest("[data-a]").textContent="Wirklich löschen? Nochmal tippen";return}
         contacts.splice(i,1);saveContacts();closeSheet();renderContacts();toast("Gelöscht");return}
       const name=document.getElementById("cName").value.trim(), tel=document.getElementById("cTel").value.trim(), info=document.getElementById("cInfo").value.trim(), who=document.getElementById("cWho").value.trim()||"Sonstige";
-      if(!name||!/\d{3,}/.test(tel.replace(/\s/g,""))){document.getElementById("cErr").textContent="Bitte Name und eine Telefonnummer mit Ziffern eintragen.";return}
+      if(!name||tel.replace(/\D/g,"").length<3){document.getElementById("cErr").textContent="Bitte Name und eine Telefonnummer mit Ziffern eintragen.";return}
       const pr=document.getElementById("cPr").checked, rec=pr?{name,tel,info,who,pr:true}:{name,tel,info,who};
       if(i>=0)contacts[i]=rec; else contacts.push(rec);
       saveContacts();closeSheet();renderContacts();toast("Gespeichert");
@@ -2620,7 +2728,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(sp==="Muttertag")return "muttertag";
     if(h==="Tag der Arbeit")return "maibaum"; if(h==="Tag der Deutschen Einheit")return "einheit";
     if(h==="Heilige Drei Könige")return "sternsinger"; if(h==="Allerheiligen")return "stille";
-    if(h==="Christi Himmelfahrt"||h==="Pfingstmontag"||h==="Fronleichnam"||h==="Mariä Himmelfahrt")return "glocken";
+    if(sp==="Pfingstsonntag"||["Christi Himmelfahrt","Pfingstmontag","Fronleichnam","Mariä Himmelfahrt","Augsburger Friedensfest","Reformationstag","Buß- und Bettag"].includes(h))return "glocken";
     if(dst(n))return "uhr";
     return null}
   const XM={next:0,i:Math.floor(Math.random()*4)};
@@ -2698,7 +2806,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function modelEditor(idx){
     const o=fromDn(TODAY);
-    const st=idx>=0?JSON.parse(JSON.stringify(models[idx])):{id:Date.now().toString(36),name:"Mein Schichtmodell "+(models.length+1),from:iso(TODAY),to:o.y+"-12-31",blocks:[["S",6],["X",1],["F",6],["X",2]]};
+    const st=idx>=0?JSON.parse(JSON.stringify(models[idx])):{id:Date.now().toString(36),name:"Mein Schichtmodell "+(models.length+1),from:iso(TODAY),to:(o.m>=9?o.y+1:o.y)+"-12-31",blocks:[["S",6],["X",1],["F",6],["X",2]]};
     let sure=false;
     const read=()=>{const g=id=>document.getElementById(id);if(!g("mName"))return;st.name=g("mName").value.trim()||"Schichtmodell";st.from=g("mFrom").value||st.from;st.to=g("mTo").value||st.to};
     function render(){
@@ -2707,7 +2815,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       let prev='<span class="h">Mo</span><span class="h">Di</span><span class="h">Mi</span><span class="h">Do</span><span class="h">Fr</span><span class="h">Sa</span><span class="h">So</span>';
       for(let i=0;i<lead;i++)prev+='<span></span>';
       for(let i=0;i<35-lead;i++){const t=len?pat[i%len]:"X",d=fromDn(f+i);prev+='<span class="mp" style="background:'+MCOL[t]+';color:'+MINK[t]+'"><b>'+d.d+'.</b>'+(t==="X"?"":t)+'</span>'}
-      sheet.innerHTML='<div class="grab"></div><h3>'+(idx>=0?'Schichtmodell ändern':'Neues Schichtmodell')+'</h3>'+
+      sheet.innerHTML='<div class="shead"><i class="grab"></i><button type="button" class="sx" data-x="1" aria-label="Schließen">✕</button></div><h3>'+(idx>=0?'Schichtmodell ändern':'Neues Schichtmodell')+'</h3>'+
         '<label class="f" for="mName">Name<input type="text" id="mName" class="inp" maxlength="40" value="'+esc(st.name)+'"></label>'+
         '<div class="row2"><label class="f" for="mFrom">Gilt von<input type="date" id="mFrom" class="inp" value="'+st.from+'"></label><label class="f" for="mTo">bis<input type="date" id="mTo" class="inp" value="'+st.to+'"></label></div>'+
         '<h4>Ablauf (wiederholt sich ab „Gilt von“)</h4>'+
@@ -2734,9 +2842,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(a==="msave"){const er=document.getElementById("mErr");
         if(!st.from||!st.to||parseIso(st.to)<parseIso(st.from)){er.textContent="Bitte ein gültiges Von- und Bis-Datum wählen. „Bis“ darf nicht vor „Von“ liegen.";return}
         if(!st.blocks.some(b=>b[0]!=="X")){er.textContent="Bitte mindestens einen Block mit Früh, Spät oder Nacht anlegen.";return}
-        const clash=models.filter((m,i)=>i!==idx&&!(parseIso(m.to)<parseIso(st.from)||parseIso(m.from)>parseIso(st.to)));
+        const over=idx>=0?idx:models.length, hit=(m,i)=>i!==idx&&!(parseIso(m.to)<parseIso(st.from)||parseIso(m.from)>parseIso(st.to)), clash=models.filter(hit), wins=models.filter((m,i)=>i>over&&hit(m,i));
         if(idx>=0)models[idx]=st; else models.push(st); saveModels(); repaintAll();
-        toast(clash.length?"Gespeichert. Überschneidet sich mit „"+clash[0].name+"“, das neue gilt dort.":"Schichtmodell gespeichert");
+        toast(clash.length?wins.length?"Gespeichert. Überschneidet sich mit „"+wins[0].name+"“, dort gilt „"+wins[0].name+"“.":"Gespeichert. Überschneidet sich mit „"+clash[0].name+"“, das neue gilt dort.":"Schichtmodell gespeichert");
         return modelsSheet()}
     };
     sheet.oninput=read;
@@ -2761,7 +2869,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ["ueberstunden","Überstunden","ueberstunden",
      "Tag antippen → <b>⏱ Überstunden eintragen</b>. Gib Von, Bis und Pause ein, die Stunden werden automatisch berechnet, auch über Mitternacht. Tage mit Überstunden haben oben einen türkisen Balken. Den Saldo siehst du oben bei <b>ÜS</b>. Bei <b>Ausgleich</b> trägst du ein, wie viele Stunden an dem Tag abgezogen werden (Vorgabe aus den Einstellungen). Später änderst du das, indem du den Tag antippst."],
     ["feiertage","Feiertage und besondere Tage","feiertage",
-     "Alle Feiertage in Bayern sowie Heiligabend und Silvester sind <b>rot und frei</b>, mit eigenem Symbol. Unter jedem Monat stehen die Feiertage und besonderen Tage wie Nikolaus oder Muttertag. 🕑 markiert die Zeitumstellung, 14 Tage vorher erscheint oben ein Hinweis."],
+     "Alle Feiertage an deinem Standort sowie Heiligabend und Silvester sind <b>rot und frei</b>, mit eigenem Symbol. Unter jedem Monat stehen die Feiertage und besonderen Tage wie Nikolaus oder Muttertag. 🕑 markiert die Zeitumstellung, 14 Tage vorher erscheint oben ein Hinweis."],
+    ["standort","Standort und Feiertage","standort",
+     "Beim ersten Start fragt die App, wo du arbeitest. Gib <b>Postleitzahl oder Ort</b> ein und tippe auf den Treffer: Die App erkennt das Bundesland und trägt die passenden Feiertage ein. Darunter siehst du alle Feiertage des Jahres. In Bayern gibt es einen Haken für Mariä Himmelfahrt, in Sachsen und Thüringen für Fronleichnam, weil das dort von der Gemeinde abhängt. Ändern kannst du den Standort jederzeit unter ☰ → Einstellungen → <b>📍 Standort und Feiertage</b>. Er gilt für alle deine Kalender."],
     ["menue","Das Menü ☰","menue",
      "Über ☰ oben rechts erreichst du alle Seiten: Statistik, Meine Einträge, Notizen, Telefonbuch, Jahresübersicht, Partner, Schichtplan, Übersicht, Geburtstage, Routinen, Einstellungen, Was ist neu, Sicherung und diese Anleitung. Auf jeder dieser Seiten schwebt unten rechts der blaue Knopf <b>‹ Kalender</b>. Damit kommst du von überall sofort zurück zum Kalender, ohne nach oben scrollen zu müssen. Das Menü ist in drei Gruppen geteilt: <b>Kalender</b>, <b>Familie und Kontakte</b> und <b>App</b>."],
     ["statistik","Statistik","statistik",
@@ -2841,10 +2951,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div class="impr"><p class="impapp">📅 <b>Schichtplaner</b><br><span>Persönlicher Schichtkalender für Schichtarbeit: Schichten, Urlaub, Überstunden, Notizen, Routinen und Geburtstage auf einen Blick</span></p>'+
       '<h4>Idee und Konzept</h4><p><b>Hans-Jürgen S.</b></p>'+
       '<h4>Umsetzung</h4><p>Programmiert, gestaltet und vertont von <b>Claude</b>, dem KI-Assistenten von Anthropic, nach der Idee und den Vorgaben von Hans-Jürgen S.</p>'+
-      '<h4>Hinweise</h4><p>Die App ist ein privates, kostenloses Hilfsmittel und ersetzt keine offiziellen Unterlagen. Schichten werden nach dem eingestellten Schichtmodell berechnet, Feiertage (Bayern), Zeitumstellung und Ostertermine automatisch. Alle Angaben ohne Gewähr. Maßgeblich sind immer der offizielle Schichtplan und die Regelungen deines Arbeitgebers.</p>'+
-      '<h4>Datenschutz</h4><p>Alle deine Daten (Schichten, Einträge, Notizen, Überstunden, Routinen, Geburtstage und Telefonnummern) werden <b>nur auf deinem Gerät</b> gespeichert. Es gibt kein Benutzerkonto und keinen Server, der deine Daten sammelt.</p>'+
-      '<p>Nur wenn du es selbst antippst, verlassen Daten dein Gerät: beim <b>Teilen mit dem Partner</b> (Schichten, Urlaub, TZ, Ausgleich, Sonderurlaub stecken im Link, den du verschickst), beim Speichern von PDF, Tabelle oder Sicherung und bei „In Google Kalender eintragen“. Schriftarten werden von Google Fonts geladen, die PDF-Erstellung von cdnjs.</p>'+
-      '<h4>Bilder, Klänge, Musik</h4><p>Animationen und Klänge werden in der App selbst erzeugt. Die Weihnachtslieder sind gemeinfrei. Symbole sind die Emojis deines Geräts. QR-Codes: qrcode-generator, © Kazuhiko Arase, MIT-Lizenz.</p>'+
+      '<h4>Hinweise</h4><p>Die App ist ein privates, kostenloses Hilfsmittel und ersetzt keine offiziellen Unterlagen. Schichten werden nach dem eingestellten Schichtmodell berechnet, Feiertage (nach deinem Standort), Zeitumstellung und Ostertermine automatisch. Alle Angaben ohne Gewähr. Maßgeblich sind immer der offizielle Schichtplan und die Regelungen deines Arbeitgebers.</p>'+
+      '<h4>Datenschutz</h4><p>Alle deine Daten (Schichten, Einträge, Notizen, Überstunden, Routinen, Geburtstage, Telefonnummern und Standort) werden <b>nur auf deinem Gerät</b> gespeichert. Es gibt kein Benutzerkonto und keinen Server, der deine Daten sammelt.</p>'+
+      '<p>Nur wenn du es selbst antippst, verlassen Daten dein Gerät: beim <b>Teilen mit dem Partner</b> (Schichten, Urlaub, TZ, Ausgleich, Sonderurlaub und dein Bundesland stecken im Link, den du verschickst), beim Speichern von PDF, Tabelle oder Sicherung und bei „In Google Kalender eintragen“. Schriftarten werden von Google Fonts geladen, die PDF-Erstellung von cdnjs.</p>'+
+      '<h4>Bilder, Klänge, Musik</h4><p>Animationen und Klänge werden in der App selbst erzeugt. Die Weihnachtslieder sind gemeinfrei. Symbole sind die Emojis deines Geräts. QR-Codes: qrcode-generator, © Kazuhiko Arase, MIT-Lizenz. Orte und Postleitzahlen: GeoNames (geonames.org), CC BY 4.0, bearbeitet.</p>'+
       '<p class="smeta">© '+fromDn(TODAY).y+' Hans-Jürgen S. · Version '+APP_VERSION+'</p></div>'+
       '<button class="btn" data-a="close">Schließen</button>');
     sheet.onclick=ev=>{if(ev.target.closest("[data-a]")?.dataset.a==="close")closeSheet()};
@@ -2866,6 +2976,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     openSheet('<h3>Einstellungen</h3>'+
       (CUR?'<p class="calfor">✏️ <span>Gilt für den Kalender</span> <b class="nt">'+esc((calById(CUR)||{}).name||"")+'</b></p>':'')+
       '<button class="btn" data-a="colors">🎨 Farben und Legende <small>Farben ändern, Zeichen erklärt</small></button>'+
+      '<button class="btn" data-a="loc"><span>📍 Standort und Feiertage<br><small>'+esc(locText(loc))+'</small></span><small>ändern</small></button>'+
       '<h4>Animation und Sound</h4>'+
       '<label class="chk" for="animChk"><input type="checkbox" id="animChk"'+(animOn?' checked':'')+'> Jahreszeiten-Animation anzeigen</label>'+
       '<label class="chk" for="sndChk"><input type="checkbox" id="sndChk"'+(SND.on?' checked':'')+'> Jahreszeiten-Sound</label>'+
@@ -2897,6 +3008,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const a=ev.target.closest("[data-a]")?.dataset.a; if(!a)return;
       if(a==="close")return closeSheet();
       if(a==="colors")return colorsSheet();
+      if(a==="loc")return locSheet();
       const v=document.getElementById("anc").value; if(!v)return;
       const n=parseIso(v);
       if(fromDn(n).w!==1){document.getElementById("ancErr").textContent="Bitte einen Montag wählen. Der Spät-Block startet immer montags.";return}
@@ -2930,7 +3042,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const read=()=>{const g=id=>document.getElementById(id);if(!g("rName"))return;st.name=g("rName").value;st.ab=g("rAb").value.trim().slice(0,3);st.start=g("rStart").value||st.start;st.end=g("rEnd").value||""};
     function render(){
       const nx=st.start?nextDates(st,TODAY,6):[];
-      sheet.innerHTML='<div class="grab"></div><h3>'+(idx>=0?'Routine ändern':'Neue Routine')+'</h3>'+
+      sheet.innerHTML='<div class="shead"><i class="grab"></i><button type="button" class="sx" data-x="1" aria-label="Schließen">✕</button></div><h3>'+(idx>=0?'Routine ändern':'Neue Routine')+'</h3>'+
         '<label class="f" for="rName">Name<input type="text" id="rName" class="inp" maxlength="40" placeholder="z. B. Hausordnung" value="'+esc(st.name)+'"></label>'+
         '<label class="f" for="rAb">Abkürzung im Kalender (1–3 Zeichen)<input type="text" id="rAb" class="inp" maxlength="3" placeholder="z. B. HO" value="'+esc(st.ab)+'" style="text-transform:uppercase"></label>'+
         '<label class="f" for="rStart">Erster Termin<input type="date" id="rStart" class="inp" value="'+st.start+'"></label>'+
@@ -3010,7 +3122,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       r.name=g("bName").value;r.d=+g("bDay").value||"";r.m=+g("bMon").value||"";r.y=g("bYear").value.trim();r.a=g("bAge").value.trim()});
     function render(){
       const multi=rows.length>1;
-      sheet.innerHTML='<div class="grab"></div><h3>'+(idx>=0?'Geburtstag ändern':multi?'Geburtstage eintragen':'Geburtstag eintragen')+'</h3>'+
+      sheet.innerHTML='<div class="shead"><i class="grab"></i><button type="button" class="sx" data-x="1" aria-label="Schließen">✕</button></div><h3>'+(idx>=0?'Geburtstag ändern':multi?'Geburtstage eintragen':'Geburtstag eintragen')+'</h3>'+
         rows.map((r,i)=>'<div class="'+(multi?'bdrowedit':'bdrow1')+'">'+
           (multi?'<div class="bdrh"><b>Person '+(i+1)+'</b><button type="button" class="iconbtn sq" data-rm="'+i+'" aria-label="Person entfernen">✕</button></div>':'')+
           '<label class="f" for="bName'+i+'">Name<input type="text" id="bName'+i+'" class="inp" maxlength="40" placeholder="z. B. Monika" value="'+esc(r.name)+'"></label>'+
@@ -3082,8 +3194,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return out.join(",")}
   function unpackVac(s){const v={};(s||"").split(",").forEach(x=>{const m=/^(U|TZ|AG|SU)(\d+)(?:\.(\d+))?$/.exec(x);if(!m)return;for(let i=0;i<(+m[3]||1);i++)v[+m[2]+i]=m[1]});return v}
   async function makeLink(name){
-    const src=own||(CUR||WK?withCal("me",()=>({anchor,vac,models,quota,base,shT})):{anchor,vac,models,quota,base,shT});
-    const d={v:1,n:name,z:src.shT,b:src.base==="none"?0:1,a:iso(src.anchor),m:src.models.map(m=>({name:m.name,from:m.from,to:m.to,blocks:m.blocks})),e:packVac(src.vac),q:src.quota,t:Date.now()};
+    const src=own||(CUR||WK?withCal("me",()=>({anchor,vac,models,quota,base,shT,loc})):{anchor,vac,models,quota,base,shT,loc});
+    const d={v:1,n:name,l:{st:src.loc.st,mh:src.loc.mh,aug:src.loc.aug,fl:src.loc.fl},z:src.shT||shT,b:src.base==="none"?0:1,a:iso(src.anchor),m:src.models.map(m=>({name:m.name,from:m.from,to:m.to,blocks:m.blocks})),e:packVac(src.vac),q:src.quota,t:Date.now()};
     const raw=new TextEncoder().encode(JSON.stringify(d));
     let code; try{code="1"+b64u.enc(await zip(raw,true))}catch(e){code="0"+b64u.enc(raw)}
     return APPURL+"#p="+code}
@@ -3092,14 +3204,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{let u=b64u.dec(m[2]); if(m[1]==="1")u=await zip(u,false);
       const d=JSON.parse(new TextDecoder().decode(u));
       if(!d||d.v!==1||!d.n||!/^\d{4}-\d\d-\d\d$/.test(d.a))return null;
-      return {n:String(d.n).slice(0,40),a:d.a,m:Array.isArray(d.m)?d.m:[],e:d.e||"",q:Object.assign({U:30,TZ:8},d.q||{}),b:d.b===0?"none":"175",z:d.z&&d.z.F?d.z:null,t:+d.t||Date.now()}}catch(e){return null}}
+      return {n:String(d.n).slice(0,40),a:d.a,m:Array.isArray(d.m)?d.m:[],e:d.e||"",q:Object.assign({U:30,TZ:8},d.q||{}),b:d.b===0?"none":"175",z:d.z&&d.z.F?d.z:null,l:cleanLoc(d.l),t:+d.t||Date.now()}}catch(e){return null}}
   const stand=t=>{const d=new Date(t);return d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear()+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+" Uhr"};
 
   function showPartner(p){
     if(!PV&&(CUR||WK)){CUR=null;WK=null;document.body.classList.remove("wk");loadCal()}
     TAB="p:"+partners.indexOf(p);
-    if(!PV)own={anchor,vac,models,notes,ot,quota,base,routines,bdays};
-    PV=p; base=p.b||"175"; routines=[]; bdays=[]; anchor=parseIso(p.a); vac=unpackVac(p.e); models=p.m; notes={}; ot=[]; quota=p.q; mCache=null;
+    if(!PV)own={anchor,vac,models,notes,ot,quota,base,routines,bdays,loc};
+    PV=p; base=p.b||"175"; loc=p.l||LOC0; routines=[]; bdays=[]; anchor=parseIso(p.a); vac=unpackVac(p.e); models=p.m; notes={}; ot=[]; quota=p.q; mCache=null;
     document.body.classList.add("pv"); document.getElementById("pvBar").hidden=false;
     document.getElementById("pvName").textContent="👀 Plan von "+p.n;
     { const d=new Date(p.t), old=Date.now()-p.t>30*864e5; // wie alt ist der Plan? Älter als 30 Tage: Warnzeichen
@@ -3107,7 +3219,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     closeSheet(); repaintAll(); scrollToToday(false); renderTabs(); toast("Du siehst jetzt den Plan von "+p.n);
   }
   function showOwn(){ if(!PV)return; TAB="me";
-    PV=null; ({anchor,vac,models,notes,ot,quota,base,routines,bdays}=own); own=null; mCache=null;
+    PV=null; ({anchor,vac,models,notes,ot,quota,base,routines,bdays,loc}=own); own=null; mCache=null;
     document.body.classList.remove("pv"); document.getElementById("pvBar").hidden=true;
     closeSheet(); if(!yv.hidden){yv.hidden=true;document.body.style.overflow=""} repaintAll(); scrollToToday(false); renderTabs();
   }
@@ -3183,6 +3295,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function hashLink(){ if(!/#p=/.test(location.hash))return; const h=location.hash;history.replaceState(null,"",location.pathname+location.search);
     readLink(h).then(p=>{if(p)setTimeout(()=>receive(p),400);else toast("Der Link ist unvollständig. Bitte noch einmal schicken lassen.")})}
+  const hadLink=/#p=/.test(location.hash);
   hashLink(); window.addEventListener("hashchange",hashLink); // auch wenn die App schon offen ist und der Link angetippt wird
 
   // =====================================================================
@@ -3215,7 +3328,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     anchor=parseIso(store.get("sp_anchor2","2026-12-21")); vac=store.get("sp_vac2",{})||{};
     quota=Object.assign({U:30,TZ:8},store.get("sp_quota",{})); notes=store.get("sp_notes",{}); ot=store.get("sp_ot",[]);
     otCfg=Object.assign({agHours:8,carry:0},store.get("sp_otcfg",{})); models=store.get("sp_models",[]); base=store.get("sp_base","175");
-    shT=Object.assign({},SHT0,store.get("sp_shtimes",{})); mCache=null;
+    shT=Object.assign({},SHT0,store.get("sp_shtimes",{})); loc=ownLoc(); mCache=null;
   }
   function leavePV(){ if(!PV)return; PV=null; own=null; document.body.classList.remove("pv"); document.getElementById("pvBar").hidden=true; }
   function switchTab(t,quiet){
@@ -3341,7 +3454,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const icons=c.type==="week"?ICONS_K:ICONS_P;
     function render(){
       const wk=w.type==="week";
-      sheet.innerHTML='<div class="grab"></div><h3>'+(isNew?'Neuer Kalender':'Kalender bearbeiten')+'</h3>'+
+      sheet.innerHTML='<div class="shead"><i class="grab"></i><button type="button" class="sx" data-x="1" aria-label="Schließen">✕</button></div><h3>'+(isNew?'Neuer Kalender':'Kalender bearbeiten')+'</h3>'+
         '<label class="f" for="cName">Name<input type="text" id="cName" class="inp" maxlength="24" placeholder="'+(wk?(w.kind==="kita"?'z. B. Kind 2 Kindergarten':'z. B. Kind 1 Schule'):'z. B. Frau')+'" value="'+esc(w.name)+'"></label>'+
         '<h4>Symbol</h4><div class="cwhos">'+icons.map(i=>'<button type="button" class="chipf'+(w.icon===i?' on':'')+'" data-ic="'+i+'" style="font-size:20px">'+i+'</button>').join("")+'</div>'+
         (wk?'<h4>Farbe</h4><div class="cwhos">'+KCOL.map(k=>'<button type="button" class="colb'+(w.col===k?' on':'')+'" data-col="'+k+'" style="background:'+k+'" aria-label="Farbe"></button>').join("")+'</div>'+
@@ -3377,12 +3490,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // ---- Familien-Übersicht ----
   const famV=document.getElementById("famView"); let famStart=TODAY;
   function withCal(t,fn){ // rechnet kurz mit den Daten eines anderen Kalenders
-    const sv={anchor,vac,quota,notes,ot,otCfg,models,base,shT,CUR,mCache,PV};
+    const sv={anchor,vac,quota,notes,ot,otCfg,models,base,shT,CUR,mCache,PV,loc};
     try{ PV=null; mCache=null;
-      if(t.startsWith("p:")){const p=partners[+t.slice(2)];CUR=null;anchor=parseIso(p.a);vac=unpackVac(p.e);models=p.m||[];base=p.b||"175";notes={};ot=[];shT=Object.assign({},SHT0,p.z||{})}
+      if(t.startsWith("p:")){const p=partners[+t.slice(2)];CUR=null;anchor=parseIso(p.a);vac=unpackVac(p.e);models=p.m||[];base=p.b||"175";loc=p.l||LOC0;notes={};ot=[];shT=Object.assign({},SHT0,p.z||{})}
       else {CUR=t.startsWith("c:")?t.slice(2):null;loadCal()}
       return fn() }
-    finally{ ({anchor,vac,quota,notes,ot,otCfg,models,base,shT,CUR,mCache,PV}=sv) }
+    finally{ ({anchor,vac,quota,notes,ot,otCfg,models,base,shT,CUR,mCache,PV,loc}=sv) }
   }
   function adultDay(t,n){ return withCal(t,()=>{const s=shift(n),ty=vt(n),ps=shift(n-1),pt=vt(n-1);
     const busy=[]; if(!ty&&s!=="X"){const a=t2m(shT[s][0]),b=t2m(shT[s][1]);busy.push(b>a?[a,b]:[a,1440])}
@@ -3412,8 +3525,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   famV.onclick=e=>{const b=e.target.closest("[data-fv]");if(!b)return;if(b.dataset.fv==="x")return closeOverlay(famV);famStart+=+b.dataset.fv;renderFam();famV.scrollTop=0};
 
   // ---- Versionen ----
-  const APP_VERSION="2.9";
+  const APP_VERSION="3.0";
   const CHANGES=[
+    ["3.0","28.12.2026",["Standort eingeben: Postleitzahl oder Ort, die Feiertage aller 16 Bundesländer passen sich an","Jedes Fenster hat oben ein ✕ und lässt sich auf jedem Handy schließen","Urlaub über Silvester wird für jedes Jahr getrennt berechnet","Fehler behoben: Feiertags-Zähler im Monat, Hinweis zur Zeitumstellung, Viertelstunden bei Überstunden, Notizen beim Ändern eines Zeitraums"],
+     ["Enter your location: postcode or town, public holidays of all 16 federal states adapt","Every window has a ✕ at the top and can be closed on any phone","Vacation over New Year is calculated separately for each year","Fixed: public holiday counter per month, clock change notice, quarter hours of overtime, notes when changing a period"],
+     ["Konum gir: posta kodu veya yer, 16 eyaletin resmî tatilleri buna göre ayarlanır","Her pencerenin üstünde ✕ var ve her telefonda kapatılabilir","Yılbaşını kapsayan izin her yıl için ayrı hesaplanır","Düzeltildi: aydaki tatil sayacı, saat değişikliği uyarısı, fazla mesaide çeyrek saatler, dönem değişince notlar"],
+     ["Introdu locația: cod poștal sau localitate, sărbătorile celor 16 landuri se adaptează","Fiecare fereastră are sus un ✕ și se poate închide pe orice telefon","Concediul peste Anul Nou se calculează separat pentru fiecare an","Remediat: contorul de sărbători pe lună, avizul schimbării orei, sferturile de oră la ore suplimentare, notițele la schimbarea perioadei"],
+     ["Укажи место: индекс или город, праздники всех 16 земель подстраиваются","У каждого окна сверху есть ✕, его можно закрыть на любом телефоне","Отпуск через Новый год считается отдельно для каждого года","Исправлено: счётчик праздников за месяц, напоминание о переводе часов, четверти часа в сверхурочных, заметки при изменении периода"],
+     ["Podaj lokalizację: kod pocztowy lub miejscowość, święta wszystkich 16 landów się dopasują","Każde okno ma u góry ✕ i można je zamknąć na każdym telefonie","Urlop przez Nowy Rok jest liczony osobno dla każdego roku","Poprawiono: licznik świąt w miesiącu, informację o zmianie czasu, kwadranse w nadgodzinach, notatki przy zmianie okresu"]],
     ["2.9","7.12.2026",["Anleitung erweitert: Nummern auf der Jahresübersicht, App weiterempfehlen (WhatsApp, Teilen, QR-Code), Partner-Plan wird nicht automatisch aktualisiert"],
      ["Guide extended: numbers on the year overview, recommend the app (WhatsApp, share, QR code), partner plan is not updated automatically"],
      ["Kılavuz genişletildi: yıllık genel bakışta numaralar, uygulamayı öner (WhatsApp, paylaş, QR kod), partner planı otomatik güncellenmez"],
@@ -3515,6 +3634,67 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   renderTabs();
+
+  // ---------- Standort: Postleitzahl oder Ort → Bundesland → Feiertage ----------
+  // orte.json: [Ort, Land, "PLZ PLZ …", 1 = Stadt Augsburg]; ohne Ortsname = Postleitzahlen von Firmen
+  let places=null, placesP=null;
+  const nrm=x=>x.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/([aou])e/g,"$1").replace(/[^a-z0-9]+/g," ").trim();
+  function loadPlaces(){ return placesP||(placesP=fetch("orte.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>places=a.map(([n,st,z,aug])=>({n,st,z:z.split(" "),aug:!!aug,k:nrm(n)}))).catch(e=>{placesP=null;throw e})) }
+  function findPlaces(q){
+    q=q.trim(); const num=(q.match(/^\d{1,5}/)||[""])[0], txt=nrm(q.slice(num.length)), out=[];
+    if(num.length<2&&txt.length<2)return out;
+    for(const p of places){
+      const z=num?p.z.find(x=>x.startsWith(num)):p.z[0]; if(!z)continue;
+      let rank=0; if(txt){ if(!p.k)continue; rank=p.k===txt?0:p.k.startsWith(txt+" ")?1:p.k.startsWith(txt)?2:p.k.includes(" "+txt)?3:9; if(rank===9)continue }
+      else if(!p.k&&num.length<5)continue;
+      out.push({p,z,rank});
+    }
+    return out.sort((a,b)=>a.rank-b.rank||(txt?b.p.z.length-a.p.z.length:0)||a.z.localeCompare(b.z)||a.p.n.localeCompare(b.p.n,"de")).slice(0,6);
+  }
+  function locSheet(first,upd){
+    let d=Object.assign({},loc), hits=[];
+    const y=fromDn(TODAY).m===11?fromDn(TODAY).y+1:fromDn(TODAY).y;
+    openSheet((upd?'<div class="updbox"><b>Update</b><span>Die Feiertage richten sich jetzt nach deinem Standort. Deine Einträge bleiben erhalten.</span></div>':'')+'<h3>Wo arbeitest du?</h3><p>Gib Postleitzahl oder Ort deines Betriebs ein. Die App trägt dann die passenden Feiertage ein.</p>'+
+      '<label class="f" for="locIn">Postleitzahl oder Ort<input type="search" id="locIn" class="inp" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="z. B. 80331 oder München"></label>'+
+      '<div id="locHits" class="lhits" role="status"></div>'+
+      '<label class="f" for="locSt">Bundesland<select id="locSt" class="inp">'+Object.keys(STATES).map(k=>'<option value="'+k+'">'+STATES[k]+'</option>').join("")+'</select></label>'+
+      '<div id="locOpt" class="lhits"></div><div class="nbox" id="locPrev"></div>'+
+      '<div class="lact"><button class="btn half" data-a="close">'+(first?'Später':'Abbrechen')+'</button><button class="btn half primary" data-a="locsave">Übernehmen</button></div>');
+    const g=id=>document.getElementById(id), inp=g("locIn");
+    const chk=(k,t,sub)=>'<label class="chk" for="lo_'+k+'"><input type="checkbox" id="lo_'+k+'" data-lo="'+k+'"'+(d[k]?' checked':'')+'><span>'+t+'<br><small class="lsub">'+sub+'</small></span></label>';
+    function detail(){ g("locSt").value=d.st;
+      g("locOpt").innerHTML=d.st==="BY"?chk("mh","Mariä Himmelfahrt (15.8.)","gilt in überwiegend katholischen Gemeinden")+chk("aug","Augsburger Friedensfest (8.8.)","gilt nur in der Stadt Augsburg")
+        :d.st==="SN"||d.st==="TH"?chk("fl","Fronleichnam","gilt hier nur in einzelnen katholischen Gemeinden"):"";
+      prev(); }
+    function prev(){ const h=[...holidaysFor(y,d)];
+      g("locPrev").innerHTML='<b>📍 '+(d.name?'<span class="nt">'+esc(d.name)+'</span>, ':'')+'<span>'+STATES[d.st]+'</span></b><p>'+h.length+' freie Feiertage '+y+', mit Heiligabend und Silvester:</p><p class="lsub">'+h.map(([n,t])=>dShort(n)+' <span>'+t+'</span>').join(" · ")+'</p>'; }
+    function list(){ const q=inp.value; hits=[]; const box=g("locHits"); if(!box)return;
+      if(q.trim().length<2){box.innerHTML="";return}
+      if(!places){box.innerHTML='<p class="smeta">Orte werden geladen …</p>';loadPlaces().then(()=>{if(inp.isConnected)list()},()=>{if(inp.isConnected)box.innerHTML='<p class="err">Die Ortsliste konnte nicht geladen werden. Wähle bitte unten dein Bundesland.</p>'});return}
+      hits=findPlaces(q);
+      box.innerHTML=hits.length?hits.map((h,i)=>'<button type="button" class="btn" data-hit="'+i+'"><span><b class="'+(h.p.n?'nt':'')+'">'+esc(h.p.n||"Postleitzahl "+h.z)+'</b><br><small>'+h.z+(h.p.n&&h.p.z.length>1?" …":"")+' · '+STATES[h.p.st]+'</small></span></button>').join("")
+        :'<p class="smeta">Nichts gefunden. Prüfe die Schreibweise oder wähle unten dein Bundesland.</p>'; }
+    function take(h){ const same=h.p.st===loc.st; d={st:h.p.st,name:h.p.n||h.z,mh:same?loc.mh:true,aug:h.p.aug,fl:same?loc.fl:false}; if(h.p.aug)d.mh=true;
+      inp.value=h.p.n?h.z+" "+h.p.n:h.z; g("locHits").innerHTML=""; hits=[]; inp.blur(); detail(); g("locPrev").scrollIntoView({block:"nearest"}); }
+    // Eingabefeld nach oben holen, damit die Treffer über der Handy-Tastatur stehen
+    const up=()=>{if(inp.isConnected&&document.activeElement===inp)sheet.scrollTop+=inp.getBoundingClientRect().top-sheet.getBoundingClientRect().top-78};
+    inp.onfocus=()=>setTimeout(up,350);
+    inp.oninput=()=>{list();up()};
+    inp.onkeydown=e=>{if(e.key==="Enter"&&hits.length){e.preventDefault();take(hits[0])}};
+    g("locSt").onchange=e=>{d={st:e.target.value,name:"",mh:true,aug:false,fl:false};inp.value="";g("locHits").innerHTML="";detail()};
+    sheet.onclick=ev=>{const h=ev.target.closest("[data-hit]"),o=ev.target.closest("[data-lo]"),a=ev.target.closest("[data-a]")?.dataset.a;
+      if(h)return take(hits[+h.dataset.hit]);
+      if(o){d[o.dataset.lo]=o.checked;return prev()}
+      if(a==="close")return closeSheet();
+      if(a==="locsave"){ if(hits.length)return take(hits[0]); // getippt, aber noch nichts ausgewählt: erst zeigen, dann übernehmen
+        setLoc(d);closeSheet();toast("📍 "+trS(STATES[loc.st])+": Feiertage eingetragen")}};
+    detail(); loadPlaces().catch(()=>{});
+  }
+  // Beim ersten Start (und einmal nach dem Update) fragen; nicht, wenn gerade ein Partner-Link geöffnet wird
+  setTimeout(()=>{ if(!sheet.hidden||hadLink||PV)return;
+    let upd=false; try{if(localStorage.getItem("sp_loc")!=null)return;
+      upd=Object.keys(localStorage).some(k=>k.startsWith("sp_")&&k!=="sp_lang"); localStorage.setItem("sp_loc",JSON.stringify(loc))}catch(e){return}
+    locSheet(true,upd)},700);
 
 })();
 

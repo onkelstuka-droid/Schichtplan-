@@ -1,6 +1,6 @@
 # Schichtplan 17,5
 
-Schichtkalender für das 17,5-Schichtmodell in Bayern – als App für das Handy.
+Schichtkalender für das 17,5-Schichtmodell mit den Feiertagen aller Bundesländer – als App für das Handy.
 
 **Idee und Konzept:** Hans-Jürgen S.
 **Umsetzung:** Claude (KI-Assistent von Anthropic) nach der Idee und den Vorgaben von Hans-Jürgen S.

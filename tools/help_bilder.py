@@ -56,7 +56,7 @@ def seed_js(lang):
     wvac = {str(dn(2026, 11, d)): "U" for d in (11, 12)}
     data = {"sp_cals": cals, "sp_c_frau_sp_anchor2": "2026-11-09", "sp_c_frau_sp_vac2": wvac,
             "sp_vac2": vac, "sp_notes": notes, "sp_ot": ot, "sp_contacts": contacts, "sp_bdays": bdays, "sp_routines": routines,
-            "sp_anim": False, "sp_sound": False, "sp_lastbak": 1793700000000, "sp_lang": lang, "sp_myname": t["me"], "sp_otcfg": {"agHours": 8, "carry": 0}}
+            "sp_loc": {"st": "BY", "name": "München", "mh": True}, "sp_anim": False, "sp_sound": False, "sp_lastbak": 1793700000000, "sp_lang": lang, "sp_myname": t["me"], "sp_otcfg": {"agHours": 8, "carry": 0}}
     return "()=>{localStorage.clear();" + "".join(f"localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});" for k, v in data.items()) + "}"
 
 def run(lang):
@@ -128,6 +128,9 @@ def run(lang):
             pg.fill("#otFrom", "22:00"); pg.fill("#otTo", "00:30"); pg.fill("#otPause", "15"); pg.dispatch_event("#otPause", "input"); shot("ueberstunden")
         @scene
         def feiertage(): fresh(); scroll_to_month(2026, 12); shot("feiertage")
+        @scene
+        def standort():
+            fresh(); menu("settings"); pg.click('[data-a="loc"]'); pg.wait_for_timeout(600); pg.fill("#locIn", "münch"); pg.wait_for_timeout(500); shot("standort")
         @scene
         def menue(): fresh(); pg.click("#menuBtn"); shot("menue")
         @scene

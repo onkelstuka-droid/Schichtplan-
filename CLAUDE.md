@@ -10,11 +10,11 @@ Umsetzung: Claude. Immer auf Deutsch antworten, einfach erklären, Schritte für
 ## Aufbau
 - `src/schichtplan.html` – **die gesamte App in einer Datei** (HTML, CSS, JS). Nur hier ändern.
 - `build.py` – baut daraus `index.html` (mit Head, Manifest-Link, Download-Ersatz für `window.claude`, Service-Worker-Registrierung), `sw.js` (Offline-Cache, Version = Hash der Quelle), `manifest.webmanifest`, `404.html`.
-- `help/*.jpg` – Bildschirmfotos für die Anleitung in der App (35 Stück je Sprache, Beispieldaten; u. a. reiter, kinder, kinder2, uebersicht, versionen, partner…, routinen…, geburtstage…, nummern, weiterleiten, weiterleiten2).
+- `help/*.jpg` – Bildschirmfotos für die Anleitung in der App (36 Stück je Sprache, Beispieldaten; u. a. reiter, kinder, kinder2, uebersicht, versionen, partner…, routinen…, geburtstage…, nummern, weiterleiten, weiterleiten2).
 - `icons/` – App-Symbole (192/512, maskable, apple-touch).
 - Veröffentlichen: `python3 build.py`, committen, `git push origin main`. GitHub Pages aktualisiert in 1–2 Min. Nutzer bekommen das Update beim nächsten Öffnen.
 - Das Einschalten von Pages über die API ist im Sandbox-Proxy gesperrt; Pages ist bereits eingeschaltet.
-- Eine ältere Version läuft noch als Claude-Artifact (claude.ai/artifact/XitXTSjShxG3JBC1FLzfe6). Weiterentwicklung nur noch hier.
+- Eine ältere Version läuft noch als Claude-Artifact (claude.ai/artifact/XitXTSjShxG3JBC1FLzfe6). Weiterentwicklung nur noch hier – Änderungen am Artifact kommen NICHT auf die Handys.
 
 ## Daten (nur localStorage auf dem Gerät)
 `sp_anchor2` (Montag, an dem ein Spät-Block beginnt; Standard 2026-12-21 → Nachtschicht ab So 03.01.2027), `sp_vac2` ({Tagnummer: U|TZ|AG|K|SU}), `sp_quota` ({U:30,TZ:8}), `sp_notes` ({Starttag:{t,to}}), `sp_ot` (Überstunden [{id,d,from,to,pause,min,note}]), `sp_otcfg` ({agHours:8,carry}), `sp_contacts` (Telefonbuch [{name,tel,info,who,pr}]; ohne `who` = „Teamleiter“; `pr:true` = wird gedruckt), `sp_models` (eigene Schichtmodelle), `sp_colors`, `sp_anim`, `sp_sound`, `sp_vol`, `sp_myname` (eigener Name fürs Teilen), `sp_partners` (empfangene Partner-Pläne [{n,a,m,e,q,b,t}]), `sp_base` ("175" Standard | "none" = 17,5-Modell ausgeschaltet, leerer Kalender), `sp_routines` ([{id,name,ab,start,n,unit:d|w|m,end}]), `sp_bdays` (Geburtstage [{id,name,d:"MM-TT",y|null}]), `sp_bdlead` (Hinweis Tage vorher, Standard 7), `sp_shtimes` (Schichtzeiten {F:[von,bis],S:…,N:…}, Standard 06–14/14–22/22–06), `sp_cals` (Zusatzkalender, s. u.), `sp_c_<id>_<schlüssel>` (Daten eines Zusatzkalenders „Person mit Schichten“). Tagnummer = Tage seit 1.1.1970 (UTC).
@@ -23,7 +23,7 @@ Sicherung (JSON) enthält alles; Laden über Menü → Sicherung.
 ## Fachliche Regeln
 - 17,5-Modell, 28-Tage-Zyklus ab Montag: 6× Spät (Mo–Sa), So frei, 6× Früh (Mo–Sa), 6× Nacht (So–Fr), 9 Tage frei.
 - Eigene Schichtmodelle (Blöcke F/S/N/X mit Anzahl, Zeitraum von–bis) überschreiben das Modell im Zeitraum; zuletzt angelegtes gewinnt.
-- **Alle Feiertage Bayern + Heiligabend + Silvester sind frei** (rot, „frei“). `rawShift()` = Rhythmus, `shift()` = mit Feiertagen frei.
+- **Alle gesetzlichen Feiertage am Standort (seit 3.0, Standard Bayern) + Heiligabend + Silvester sind frei** (rot, „frei“). `rawShift()` = Rhythmus, `shift()` = mit Feiertagen frei.
 - Urlaub/TZ werden nur an Schichttagen abgezogen, nie an Feiertagen. AG/K/SU zählen Schichttage, keine Feiertage. Einträge überschreiben sich gegenseitig (eine Art pro Tag).
 - Überstunden-Saldo = Übertrag + Überstunden − Stunden aller Ausgleichstage. Jeder AG-Tag hat eigene Stunden (seit 2.4): `sp_otcfg.d` {Tagnummer: Stunden}, ohne Eintrag gilt die Vorgabe `agHours` (Standard 8). `agH(n)`/`setAgH(n,h)`/`agMin(pred)`; Eingabe beim Eintragen (ein Tag: `askLength`, Zeitraum: `openPicker`, Feld „Stunden, die pro Tag abgezogen werden“) und später über Tag antippen → „Stunden speichern“. `saveVac()` räumt Stunden gelöschter AG-Tage auf. Sicherung davor: Branch `sicherung-vor-ausgleichstunden`.
 - Zähler FT = Feiertage, die auf einen Schichttag fallen.
@@ -31,6 +31,15 @@ Sicherung (JSON) enthält alles; Laden über Menü → Sicherung.
 
 ## Funktionen (alle vorhanden)
 Endlos-Kalender (ganze Seite scrollt, Kopf sticky), Wochentage in Kacheln, Wochenend-Band (Standardfarbe Orange #ff8000, einstellbar), Feiertagssymbole (Emoji), Tag antippen → Urlaub/TZ/Ausgleich/Krank (dunkelrot, 🌡️)/Sonderurlaub (hellrosa), ein Tag oder Zeitraum mit Mini-Kalender, „Nur Notiz hinzufügen“ + danach Angebot Google-Kalender-Link, Überstunden mit Von/Bis/Pause, Statistik-Seite, Meine Einträge (ändern/löschen/springen), Notizen-Seite, Telefonbuch (früher Teamleiter; „Wer ist das?“ mit Schnellwahl Teamleiter/Kollege/Familie/Arzt/Notfall/Sonstige, sortiert), Jahresübersicht (nur Schichten + Feiertage) mit „Als PDF speichern und drucken“ (jsPDF von cdnjs) und **„🖨️ Schwarz-Weiß-PDF“** (`savePdf(y,true)`, Datei `…-sw.pdf`: F weiß, S hellgrau, N dunkel/weiße Schrift, frei weiß mit grauem „frei“, Feiertag dicker schwarzer Rahmen + „FT“, keine Emojis, Wochenende sehr hellgrau; auch auf der Statistik-Seite). Statistik → unter dem Jahreskalender: **Jahreskalender mit Einträgen** als PDF in Farbe oder Schwarz-Weiß (`savePdf(y,bw,true)`, Datei `Jahreskalender-JJJJ(-sw).pdf`; Einträge U/TZ/AG/K/SU in Farbe bzw. s/w weiß mit gestricheltem Rahmen + Kürzel; zweite Legendenzeile und Zeile mit Urlaub/TZ/AG/K/SU-Zahlen), Excel/CSV-Export, Sicherung, Farben einstellbar, Schichtmodell-Editor, Anleitung mit Bildern, Impressum, Hinweis 14 Tage vor Zeitumstellung. Schwebender Knopf **„‹ Kalender“** (`#backFab`) erscheint auf allen Vollbild-Seiten (Jahresübersicht, Statistik, Notizen, Anleitung, Einträge, Telefonbuch, Geburtstage) und schließt sie von überall.
+
+## Standort und Feiertage (Version 3.0)
+- Sicherung davor: Branch `sicherung-vor-standort`.
+- `sp_loc` {st: Bundesland-Kürzel, name: Ort, mh: Mariä Himmelfahrt (BY), aug: Augsburger Friedensfest, fl: Fronleichnam (SN/TH)}; ohne Eintrag `LOC0` = Bayern mit Mariä Himmelfahrt (wie bis 2.9). Gilt für alle eigenen Kalender. Regeln je Land in `holidaysFor(y,l)`, geprüft gegen die Python-Bibliothek `holidays` (16 Länder, 1995–2100, keine Abweichung).
+- Eingabe `locSheet()`: Postleitzahl oder Ort, Suche in `orte.json` ([Ort, Land, "PLZ …", 1 = Stadt Augsburg]; Quelle GeoNames CC BY 4.0, Firmen-PLZ bereinigt). Wird beim ersten Start einmal gefragt (`updbox` = Hinweis für bestehende Nutzer), nicht bei Partner-Links. Später: Einstellungen → „📍 Standort und Feiertage“.
+- Partner-Link enthält das Bundesland (`l`, ohne Ortsnamen); alte Links ohne `l` = Bayern.
+- Schulferien (`FER_BY`) gibt es weiterhin nur für Bayern.
+- **Nachtschicht am Abend vor einem Feiertag wird gearbeitet** (Nutzer, 28.12.2026) – nicht ändern.
+- **Fenster müssen immer schließbar sein** (Nutzer: auf Samsung war „Was ist neu“ einmal zu groß): jedes Sheet hat die feste Kopfzeile `.shead` mit ✕ (`data-x`). Neue Sheets mit eigenem `innerHTML` brauchen sie auch. Prüfen mit 360×780, 320×480, quer und großer Schrift.
 
 ## Telefonnummern auf der Jahresübersicht (Version 2.6)
 - Sicherung davor: Branch `sicherung-vor-druck-nummern`.
